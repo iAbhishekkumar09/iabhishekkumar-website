@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abhishek Kumar — Ad Operations, Programmatic & Cinema</title>
+  <title>Abhishek Kumar — AdTech, Movies & Life</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,7 +28,6 @@
     }
   </script>
   <style>
-    html { scroll-behavior: smooth; }
     .terminal-cursor::after {
       content: '▋';
       animation: blink 1s step-start infinite;
@@ -38,24 +37,31 @@
     @keyframes blink {
       50% { opacity: 0; }
     }
+    .page-view {
+      animation: fadeIn 0.18s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
-<body class="bg-gray-50 text-gray-900 dark:bg-darkbg dark:text-gray-200 font-sans antialiased transition-colors duration-200">
+<body class="min-h-screen flex flex-col bg-gray-50 text-gray-900 dark:bg-darkbg dark:text-gray-200 font-sans antialiased transition-colors duration-200">
 
   <!-- Top Navigation Bar -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-gray-50/85 dark:bg-darkbg/85 border-b border-gray-200 dark:border-darkborder">
     <div class="max-w-4xl mx-auto px-5 h-16 flex items-center justify-between">
-      <a href="#home" class="font-mono text-sm sm:text-base font-semibold tracking-tight text-gray-900 dark:text-white flex items-center gap-1">
+      <button onclick="navigateTo('home')" class="font-mono text-sm sm:text-base font-semibold tracking-tight text-gray-900 dark:text-white flex items-center gap-1 cursor-pointer">
         <span class="text-blue-600 dark:text-accent">~/</span>iabhishek
-      </a>
+      </button>
 
-      <!-- Custom Navigation Menu -->
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600 dark:text-gray-400">
-        <a href="#home" class="hover:text-gray-900 dark:hover:text-white transition">Home</a>
-        <a href="#work" class="hover:text-gray-900 dark:hover:text-white transition">Work & Tools</a>
-        <a href="#projects" class="hover:text-gray-900 dark:hover:text-white transition">Projects</a>
-        <a href="#blogs" class="hover:text-gray-900 dark:hover:text-white transition">Blogs</a>
-        <a href="#contact" class="hover:text-gray-900 dark:hover:text-white transition">Contact</a>
+      <!-- Custom Navigation Menu (Opens Dedicated Pages) -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <button onclick="navigateTo('home')" data-nav="home" class="nav-link text-gray-900 dark:text-white font-semibold transition cursor-pointer">Home</button>
+        <button onclick="navigateTo('work')" data-nav="work" class="nav-link text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition cursor-pointer">Work & Tools</button>
+        <button onclick="navigateTo('projects')" data-nav="projects" class="nav-link text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition cursor-pointer">Projects</button>
+        <button onclick="navigateTo('blogs')" data-nav="blogs" class="nav-link text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition cursor-pointer">Blogs</button>
+        <button onclick="navigateTo('contact')" data-nav="contact" class="nav-link text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition cursor-pointer">Contact</button>
       </nav>
 
       <!-- Actions: Quick Search & Theme Toggle -->
@@ -78,50 +84,65 @@
 
     <!-- Mobile Dropdown Menu -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard px-5 py-4 space-y-3 text-sm font-medium">
-      <a href="#home" onclick="toggleMobileMenu()" class="block hover:text-blue-500">Home</a>
-      <a href="#work" onclick="toggleMobileMenu()" class="block hover:text-blue-500">Work & Tools</a>
-      <a href="#projects" onclick="toggleMobileMenu()" class="block hover:text-blue-500">Projects</a>
-      <a href="#blogs" onclick="toggleMobileMenu()" class="block hover:text-blue-500">Blogs</a>
-      <a href="#contact" onclick="toggleMobileMenu()" class="block hover:text-blue-500">Contact</a>
+      <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left hover:text-blue-500">Home</button>
+      <button onclick="navigateTo('work'); toggleMobileMenu()" class="block w-full text-left hover:text-blue-500">Work & Tools</button>
+      <button onclick="navigateTo('projects'); toggleMobileMenu()" class="block w-full text-left hover:text-blue-500">Projects</button>
+      <button onclick="navigateTo('blogs'); toggleMobileMenu()" class="block w-full text-left hover:text-blue-500">Blogs</button>
+      <button onclick="navigateTo('contact'); toggleMobileMenu()" class="block w-full text-left hover:text-blue-500">Contact</button>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-5 py-12 space-y-20">
+  <main class="flex-1 max-w-4xl w-full mx-auto px-5 py-12">
 
-    <!-- 1. HERO / HOME SECTION -->
-    <section id="home" class="flex flex-col-reverse md:flex-row items-start md:items-center justify-between gap-8 pt-4">
-      <div class="space-y-5 flex-1">
-        <p class="font-mono text-sm text-blue-600 dark:text-accent terminal-cursor">> Hello, World.</p>
-        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">
-          I'm Abhishek Kumar.
-        </h1>
-        <p class="text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-          Online, I go by <span class="font-mono text-sm px-1.5 py-0.5 rounded bg-gray-200 dark:bg-darkcard text-gray-900 dark:text-accent">@iabhishekKumar</span>. I'm a Senior Advertising Operations & Programmatic specialist based in Pune, with <strong>9+ years of experience</strong> scaling global digital campaigns across US, UK, and EMEA markets.
-        </p>
-        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
-          By day, I architect ad-serving workflows, troubleshoot programmatic delivery, and optimize high-impact campaigns for enterprise tech brands. Off the clock, I run a YouTube channel and write deep-dive movie reviews, storytelling breakdowns, and AdTech insights.
-        </p>
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home" class="page-view space-y-14">
+      <div class="flex flex-col-reverse md:flex-row items-start md:items-center justify-between gap-8 pt-2">
+        <div class="space-y-5 flex-1">
+          <p class="font-mono text-sm text-blue-600 dark:text-accent terminal-cursor">> Hello, World.</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">
+            I'm Abhishek Kumar.
+          </h1>
+          <p class="text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+            Online, I go by <span class="font-mono text-sm px-1.5 py-0.5 rounded bg-gray-200 dark:bg-darkcard text-gray-900 dark:text-accent">@iabhishekKumar</span>. I'm a Senior Advertising Operations & Programmatic specialist based in Pune, with <strong>9+ years of experience</strong> scaling global digital campaigns across US, UK, and EMEA markets.
+          </p>
+          <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+            By day, I architect ad-serving workflows, troubleshoot programmatic delivery, and optimize campaigns for global tech brands. Off the clock, I run a YouTube channel and write about <strong>Technical AdOps</strong>, <strong>Movies Info & Reviews</strong>, and <strong>Generic life, travel & food stories</strong>.
+          </p>
 
-        <!-- Quick Action Badges -->
-        <div class="flex flex-wrap items-center gap-3 pt-2 font-mono text-xs">
-          <a href="#contact" class="px-3.5 py-2 rounded-md bg-gray-900 text-white dark:bg-white dark:text-gray-900 font-semibold hover:opacity-90 transition">Get in Touch</a>
-          <a href="#blogs" class="px-3.5 py-2 rounded-md border border-gray-300 dark:border-darkborder hover:border-gray-500 transition">Read Blogs →</a>
+          <div class="flex flex-wrap items-center gap-3 pt-2 font-mono text-xs">
+            <button onclick="navigateTo('work')" class="px-3.5 py-2 rounded-md bg-gray-900 text-white dark:bg-white dark:text-gray-900 font-semibold hover:opacity-90 transition cursor-pointer">Explore My Work →</button>
+            <button onclick="navigateTo('blogs')" class="px-3.5 py-2 rounded-md border border-gray-300 dark:border-darkborder hover:border-gray-500 transition cursor-pointer">Read Blogs</button>
+          </div>
+        </div>
+
+        <!-- Profile Photo -->
+        <div class="w-32 h-36 sm:w-40 sm:h-44 rounded-2xl border-2 border-gray-300 dark:border-darkborder bg-gray-200 dark:bg-darkcard overflow-hidden shrink-0 shadow-md">
+          <img src="profile.jpg" alt="Abhishek Kumar" class="w-full h-full object-cover object-top" />
         </div>
       </div>
 
-      <!-- Profile Photo (Connected to your uploaded profile.jpg) -->
-      <div class="w-32 h-36 sm:w-40 sm:h-44 rounded-2xl border-2 border-gray-300 dark:border-darkborder bg-gray-200 dark:bg-darkcard overflow-hidden shrink-0 shadow-md">
-        <img src="profile.jpg" alt="Abhishek Kumar" class="w-full h-full object-cover object-top" />
+      <hr class="border-gray-200 dark:border-darkborder" />
+
+      <!-- Featured / Latest Posts Preview on Home (Like pankaj.xyz) -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="font-mono text-xs text-blue-600 dark:text-accent">./featured-posts</span>
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-white mt-0.5">Recent Writing</h2>
+          </div>
+          <button onclick="navigateTo('blogs')" class="font-mono text-xs text-blue-600 dark:text-accent hover:underline cursor-pointer">View all posts →</button>
+        </div>
+        <div id="home-featured-list" class="divide-y divide-gray-200 dark:divide-darkborder border-t border-b border-gray-200 dark:border-darkborder">
+          <!-- Populated dynamically via JS -->
+        </div>
       </div>
     </section>
 
-    <hr class="border-gray-200 dark:border-darkborder" />
-
-    <!-- 2. WORK & TOOLS SECTION -->
-    <section id="work" class="space-y-8">
+    <!-- ==================== PAGE 2: WORK & TOOLS ==================== -->
+    <section id="page-work" class="page-view hidden space-y-8">
       <div>
         <span class="font-mono text-xs text-blue-600 dark:text-accent">./experience-and-stack</span>
-        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mt-1">Work & Tools</h2>
+        <h1 class="text-3xl font-bold text-gray-900 dark:text-white mt-1">Work & Tools</h1>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">9+ years in AdTech, Programmatic Operations, and Creative Quality Management.</p>
       </div>
 
@@ -154,7 +175,7 @@
         </div>
       </div>
 
-      <!-- Core Competencies Highlights -->
+      <!-- Core Competencies -->
       <div class="space-y-3">
         <h3 class="font-mono text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">Core Expertise</h3>
         <div class="flex flex-wrap gap-2 font-mono text-xs">
@@ -183,114 +204,77 @@
       </div>
     </section>
 
-    <hr class="border-gray-200 dark:border-darkborder" />
-
-    <!-- 3. PROJECTS SECTION (Intentionally kept clean/blank as requested until we build projects) -->
-    <section id="projects" class="space-y-6">
+    <!-- ==================== PAGE 3: PROJECTS ==================== -->
+    <section id="page-projects" class="page-view hidden space-y-6">
       <div>
         <span class="font-mono text-xs text-blue-600 dark:text-accent">./projects</span>
-        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mt-1">Projects</h2>
-        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">AdTech utilities, automation scripts, and creative builds.</p>
+        <h1 class="text-3xl font-bold text-gray-900 dark:text-white mt-1">Projects</h1>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">AdTech utilities, automation workflows, and creative builds.</p>
       </div>
 
-      <div class="p-8 rounded-xl border border-dashed border-gray-300 dark:border-darkborder bg-white/50 dark:bg-darkcard/50 text-center space-y-2">
+      <div class="p-10 rounded-xl border border-dashed border-gray-300 dark:border-darkborder bg-white/50 dark:bg-darkcard/50 text-center space-y-2.5">
         <p class="font-mono text-xs text-blue-600 dark:text-accent">[ Building in Progress ]</p>
-        <p class="text-sm text-gray-600 dark:text-gray-400">
-          Currently working on new AdOps & personal web projects. Case studies and live tools will be published here soon.
+        <h3 class="font-semibold text-gray-900 dark:text-white">New Projects Coming Soon</h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400 max-w-md mx-auto">
+          Currently working on new AdOps tools and web experiments. Detailed case studies and live links will be published here soon.
         </p>
       </div>
     </section>
 
-    <hr class="border-gray-200 dark:border-darkborder" />
-
-    <!-- 4. DUAL-CATEGORY BLOGS SECTION (TECH/ADTECH & MOVIES) -->
-    <section id="blogs" class="space-y-6">
+    <!-- ==================== PAGE 4: BLOGS (3 CATEGORIES) ==================== -->
+    <section id="page-blogs" class="page-view hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span class="font-mono text-xs text-blue-600 dark:text-accent">./writing-and-reviews</span>
-          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mt-1">Blogs</h2>
-          <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Two worlds: AdTech & Career insights alongside Cinema & Movie Reviews.</p>
+          <span class="font-mono text-xs text-blue-600 dark:text-accent">./blogs-and-notes</span>
+          <h1 class="text-3xl font-bold text-gray-900 dark:text-white mt-1">Blogs</h1>
+          <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Thoughts across Technical AdOps, Movies Info, and Generic life stories.</p>
         </div>
 
-        <!-- Category Filter Tabs -->
-        <div class="inline-flex p-1 rounded-lg border border-gray-200 dark:border-darkborder bg-gray-100 dark:bg-darkcard font-mono text-xs">
-          <button onclick="filterBlogs('all')" id="tab-all" class="blog-tab px-3 py-1.5 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white shadow-sm transition">All</button>
-          <button onclick="filterBlogs('tech')" id="tab-tech" class="blog-tab px-3 py-1.5 rounded-md text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition">Tech & AdOps</button>
-          <button onclick="filterBlogs('movies')" id="tab-movies" class="blog-tab px-3 py-1.5 rounded-md text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition">Movie Reviews</button>
+        <!-- 3-Category Filter Tabs -->
+        <div class="inline-flex flex-wrap p-1 rounded-lg border border-gray-200 dark:border-darkborder bg-gray-100 dark:bg-darkcard font-mono text-xs gap-1">
+          <button onclick="filterBlogs('all')" id="tab-all" class="blog-tab px-3 py-1.5 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white shadow-sm transition cursor-pointer">All</button>
+          <button onclick="filterBlogs('technical')" id="tab-technical" class="blog-tab px-3 py-1.5 rounded-md text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition cursor-pointer">Technical</button>
+          <button onclick="filterBlogs('movies')" id="tab-movies" class="blog-tab px-3 py-1.5 rounded-md text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition cursor-pointer">Movies Info</button>
+          <button onclick="filterBlogs('generic')" id="tab-generic" class="blog-tab px-3 py-1.5 rounded-md text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition cursor-pointer">Generic</button>
         </div>
       </div>
 
       <!-- Blog Posts List -->
       <div id="blog-list" class="divide-y divide-gray-200 dark:divide-darkborder border-t border-b border-gray-200 dark:border-darkborder">
-        
-        <article data-category="tech" class="blog-item py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2">
-              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">Tech & AdOps</span>
-              <span class="font-mono text-xs text-gray-500">Dec 2026</span>
-            </div>
-            <h3 class="text-base font-medium text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-accent transition">
-              <a href="#blogs">Troubleshooting Discrepancies Across GAM, DV360 & Third-Party Trackers</a>
-            </h3>
-          </div>
-          <span class="font-mono text-xs text-gray-400 group-hover:translate-x-1 transition-transform">Read →</span>
-        </article>
-
-        <article data-category="movies" class="blog-item py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2">
-              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">Movie Review</span>
-              <span class="font-mono text-xs text-gray-500">Dec 2026</span>
-            </div>
-            <h3 class="text-base font-medium text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-accent transition">
-              <a href="#blogs">What Makes Modern Thrillers Work? Pacing, Sound & Visual Storytelling</a>
-            </h3>
-          </div>
-          <span class="font-mono text-xs text-gray-400 group-hover:translate-x-1 transition-transform">Read →</span>
-        </article>
-
-        <article data-category="tech" class="blog-item py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2">
-              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">Tech & AdOps</span>
-              <span class="font-mono text-xs text-gray-500">Nov 2026</span>
-            </div>
-            <h3 class="text-base font-medium text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-accent transition">
-              <a href="#blogs">Programmatic PMP vs. PG: Practical Lessons from Enterprise Campaigns</a>
-            </h3>
-          </div>
-          <span class="font-mono text-xs text-gray-400 group-hover:translate-x-1 transition-transform">Read →</span>
-        </article>
-
-        <article data-category="movies" class="blog-item py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2">
-              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">Movie Review</span>
-              <span class="font-mono text-xs text-gray-500">Nov 2026</span>
-            </div>
-            <h3 class="text-base font-medium text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-accent transition">
-              <a href="#blogs">Underrated Cinema Gems You Shouldn't Miss This Weekend</a>
-            </h3>
-          </div>
-          <span class="font-mono text-xs text-gray-400 group-hover:translate-x-1 transition-transform">Read →</span>
-        </article>
-
+        <!-- Populated dynamically via JS -->
       </div>
     </section>
 
-    <hr class="border-gray-200 dark:border-darkborder" />
+    <!-- ==================== PAGE 4B: SINGLE BLOG ARTICLE VIEW ==================== -->
+    <section id="page-article" class="page-view hidden space-y-6">
+      <button onclick="navigateTo('blogs')" class="font-mono text-xs text-blue-600 dark:text-accent hover:underline flex items-center gap-1 cursor-pointer">
+        ← Back to all blogs
+      </button>
 
-    <!-- 5. CONTACT & SOCIALS SECTION -->
-    <section id="contact" class="space-y-6">
+      <article class="space-y-6 pt-2">
+        <div class="space-y-3 border-b border-gray-200 dark:border-darkborder pb-6">
+          <div class="flex items-center gap-3">
+            <span id="article-badge" class="font-mono text-xs px-2.5 py-0.5 rounded"></span>
+            <span id="article-date" class="font-mono text-xs text-gray-500"></span>
+          </div>
+          <h1 id="article-title" class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white leading-snug"></h1>
+        </div>
+
+        <div id="article-body" class="text-base text-gray-700 dark:text-gray-300 leading-relaxed space-y-4"></div>
+      </article>
+    </section>
+
+    <!-- ==================== PAGE 5: CONTACT & SOCIALS ==================== -->
+    <section id="page-contact" class="page-view hidden space-y-6">
       <div>
         <span class="font-mono text-xs text-blue-600 dark:text-accent">./connect</span>
-        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mt-1">Contact & Socials</h2>
+        <h1 class="text-3xl font-bold text-gray-900 dark:text-white mt-1">Contact & Socials</h1>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
           Reach out directly at <a href="mailto:Abhishekkumar2050@gmail.com" class="text-blue-600 dark:text-accent hover:underline font-mono">Abhishekkumar2050@gmail.com</a> or connect on social platforms.
         </p>
       </div>
 
-      <!-- Social Links Grid (LinkedIn connected from resume; update remaining links anytime) -->
+      <!-- Social Links Grid -->
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 font-mono text-xs">
         <a href="https://www.linkedin.com/in/abhishek-kumar-digital-marketing-pro" target="_blank" rel="noopener" class="p-3.5 rounded-lg border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard hover:border-blue-500 transition text-center">
           LinkedIn ↗
@@ -315,8 +299,8 @@
           <input type="text" required placeholder="Your Name" class="w-full px-3.5 py-2 text-sm rounded-md border border-gray-300 dark:border-darkborder bg-gray-50 dark:bg-darkbg focus:outline-none focus:border-blue-500" />
           <input type="email" required placeholder="Your Email" class="w-full px-3.5 py-2 text-sm rounded-md border border-gray-300 dark:border-darkborder bg-gray-50 dark:bg-darkbg focus:outline-none focus:border-blue-500" />
         </div>
-        <textarea rows="3" required placeholder="Write your message..." class="w-full px-3.5 py-2 text-sm rounded-md border border-gray-300 dark:border-darkborder bg-gray-50 dark:bg-darkbg focus:outline-none focus:border-blue-500"></textarea>
-        <button type="submit" class="px-4 py-2 text-xs font-mono font-semibold rounded-md bg-blue-600 text-white hover:bg-blue-700 transition">
+        <textarea rows="4" required placeholder="Write your message..." class="w-full px-3.5 py-2 text-sm rounded-md border border-gray-300 dark:border-darkborder bg-gray-50 dark:bg-darkbg focus:outline-none focus:border-blue-500"></textarea>
+        <button type="submit" class="px-4 py-2 text-xs font-mono font-semibold rounded-md bg-blue-600 text-white hover:bg-blue-700 transition cursor-pointer">
           Send Message →
         </button>
         <p id="form-status" class="hidden font-mono text-xs text-green-500">✓ Thanks! Your message has been recorded.</p>
@@ -326,10 +310,10 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-gray-200 dark:border-darkborder py-8 mt-12">
+  <footer class="border-t border-gray-200 dark:border-darkborder py-8 mt-auto">
     <div class="max-w-4xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-gray-500">
       <p>© 2026 iabhishekkumar.com — All rights reserved.</p>
-      <p>Pune, India • AdOps & Cinema</p>
+      <p>Pune, India • Technical, Movies & Life</p>
     </div>
   </footer>
 
@@ -338,16 +322,160 @@
     <div class="w-full max-w-lg rounded-xl border border-gray-300 dark:border-darkborder bg-white dark:bg-darkcard shadow-2xl overflow-hidden">
       <div class="p-3 border-b border-gray-200 dark:border-darkborder flex items-center gap-2">
         <span class="font-mono text-xs text-gray-400">🔍</span>
-        <input id="search-input" onkeyup="searchContent()" type="text" placeholder="Search blogs, experience, or AdTech tools..." class="w-full bg-transparent text-sm focus:outline-none text-gray-900 dark:text-white" />
+        <input id="search-input" onkeyup="searchContent()" type="text" placeholder="Search Technical, Movies Info, or Generic posts..." class="w-full bg-transparent text-sm focus:outline-none text-gray-900 dark:text-white" />
         <button onclick="closeSearch()" class="font-mono text-xs px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-500">Esc</button>
       </div>
       <div id="search-results" class="p-3 max-h-60 overflow-y-auto text-sm text-gray-600 dark:text-gray-400 space-y-2">
-        <p class="font-mono text-xs text-gray-500">Start typing to filter posts and sections...</p>
+        <p class="font-mono text-xs text-gray-500">Start typing to search across all blogs...</p>
       </div>
     </div>
   </div>
 
   <script>
+    // ==================== BLOG DATA (Add new blogs here easily) ====================
+    const BLOG_POSTS = [
+      {
+        id: 'gam-dv360-discrepancy',
+        category: 'technical',
+        label: 'Technical',
+        date: 'Dec 2026',
+        title: 'Troubleshooting Discrepancies Across GAM, DV360 & Third-Party Trackers',
+        content: [
+          'In programmatic advertising, impression and click discrepancies between ad servers like Google Ad Manager (GAM) and DSPs like DV360 are common—but knowing where to look saves hours of firefighting.',
+          'Always start by verifying cache-busters (macros), timezone alignment (UTC vs. local advertiser timezone), and iframe vs. JavaScript tag behavior.',
+          'This is a sample Technical post. You can replace this text anytime with your real AdOps insights and troubleshooting guides!'
+        ]
+      },
+      {
+        id: 'modern-thrillers-cinema',
+        category: 'movies',
+        label: 'Movies Info',
+        date: 'Dec 2026',
+        title: 'What Makes Modern Thrillers Work? Pacing, Sound & Visual Storytelling',
+        content: [
+          'Great cinema rarely relies on jump scares or loud background scores alone. The most memorable thrillers build tension through editing rhythm, silence, and character motivation.',
+          'Here we break down recent releases, box office trends, and behind-the-scenes filmmaking choices.',
+          'This is a sample Movies Info post where you can publish movie reviews, box office updates, and embed your YouTube review videos!'
+        ]
+      },
+      {
+        id: 'weekend-food-travel-pune',
+        category: 'generic',
+        label: 'Generic',
+        date: 'Dec 2026',
+        title: 'Exploring Hidden Food Spots & Weekend Drives Around Pune',
+        content: [
+          'Stepping away from screens and campaign dashboards over the weekend often leads to the best discoveries—whether it is a quiet hill viewpoint or an underrated local café.',
+          'This is your Generic blog space: write freely about travel experiences, food reviews, trending news, politics, or everyday observations.'
+        ]
+      }
+    ];
+
+    const CATEGORY_STYLES = {
+      technical: 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300',
+      movies: 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300',
+      generic: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+    };
+
+    // ==================== MULTI-PAGE ROUTER ====================
+    function navigateTo(pageName, pushHash = true) {
+      // Hide all pages
+      document.querySelectorAll('.page-view').forEach(sec => sec.classList.add('hidden'));
+
+      // Show requested page
+      const target = document.getElementById('page-' + pageName) || document.getElementById('page-home');
+      target.classList.remove('hidden');
+
+      // Update active state in top navbar
+      const activeNavKey = pageName === 'article' ? 'blogs' : pageName;
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        if (btn.dataset.nav === activeNavKey) {
+          btn.classList.add('text-gray-900', 'dark:text-white', 'font-semibold');
+          btn.classList.remove('text-gray-600', 'dark:text-gray-400');
+        } else {
+          btn.classList.remove('text-gray-900', 'dark:text-white', 'font-semibold');
+          btn.classList.add('text-gray-600', 'dark:text-gray-400');
+        }
+      });
+
+      if (pushHash) {
+        history.pushState(null, '', '#' + pageName);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Handle browser back/forward buttons
+    window.addEventListener('popstate', () => {
+      const hash = window.location.hash.replace('#', '') || 'home';
+      if (hash.startsWith('post/')) {
+        openArticle(hash.replace('post/', ''), false);
+      } else {
+        navigateTo(hash, false);
+      }
+    });
+
+    // ==================== RENDER BLOGS & ARTICLES ====================
+    function renderBlogRow(post) {
+      return `
+        <article data-category="${post.category}" class="blog-item py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group cursor-pointer" onclick="openArticle('${post.id}')">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded ${CATEGORY_STYLES[post.category]}">${post.label}</span>
+              <span class="font-mono text-xs text-gray-500">${post.date}</span>
+            </div>
+            <h3 class="text-base font-medium text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-accent transition">
+              ${post.title}
+            </h3>
+          </div>
+          <span class="font-mono text-xs text-gray-400 group-hover:translate-x-1 transition-transform">Read →</span>
+        </article>
+      `;
+    }
+
+    function initBlogs() {
+      const blogListEl = document.getElementById('blog-list');
+      const homeListEl = document.getElementById('home-featured-list');
+      blogListEl.innerHTML = BLOG_POSTS.map(renderBlogRow).join('');
+      homeListEl.innerHTML = BLOG_POSTS.slice(0, 3).map(renderBlogRow).join('');
+    }
+
+    function openArticle(postId, pushHash = true) {
+      const post = BLOG_POSTS.find(p => p.id === postId);
+      if (!post) return navigateTo('blogs');
+
+      const badge = document.getElementById('article-badge');
+      badge.className = `font-mono text-xs px-2.5 py-0.5 rounded ${CATEGORY_STYLES[post.category]}`;
+      badge.textContent = post.label;
+
+      document.getElementById('article-date').textContent = post.date;
+      document.getElementById('article-title').textContent = post.title;
+      document.getElementById('article-body').innerHTML = post.content.map(para => `<p>${para}</p>`).join('');
+
+      navigateTo('article', false);
+      if (pushHash) {
+        history.pushState(null, '', '#post/' + post.id);
+      }
+    }
+
+    function filterBlogs(category) {
+      const items = document.querySelectorAll('#blog-list .blog-item');
+      const tabs = document.querySelectorAll('.blog-tab');
+
+      tabs.forEach(tab => {
+        tab.classList.remove('bg-white', 'dark:bg-gray-800', 'text-gray-900', 'dark:text-white', 'shadow-sm');
+        tab.classList.add('text-gray-600', 'dark:text-gray-400');
+      });
+
+      const activeTab = document.getElementById('tab-' + category);
+      activeTab.classList.add('bg-white', 'dark:bg-gray-800', 'text-gray-900', 'dark:text-white', 'shadow-sm');
+      activeTab.classList.remove('text-gray-600', 'dark:text-gray-400');
+
+      items.forEach(item => {
+        item.style.display = (category === 'all' || item.dataset.category === category) ? 'flex' : 'none';
+      });
+    }
+
+    // ==================== THEME, MENU & SEARCH ====================
     function toggleTheme() {
       const html = document.documentElement;
       const icon = document.getElementById('theme-icon');
@@ -362,28 +490,6 @@
 
     function toggleMobileMenu() {
       document.getElementById('mobile-menu').classList.toggle('hidden');
-    }
-
-    function filterBlogs(category) {
-      const items = document.querySelectorAll('.blog-item');
-      const tabs = document.querySelectorAll('.blog-tab');
-      
-      tabs.forEach(tab => {
-        tab.classList.remove('bg-white', 'dark:bg-gray-800', 'text-gray-900', 'dark:text-white', 'shadow-sm');
-        tab.classList.add('text-gray-600', 'dark:text-gray-400');
-      });
-
-      const activeTab = document.getElementById('tab-' + category);
-      activeTab.classList.add('bg-white', 'dark:bg-gray-800', 'text-gray-900', 'dark:text-white', 'shadow-sm');
-      activeTab.classList.remove('text-gray-600', 'dark:text-gray-400');
-
-      items.forEach(item => {
-        if (category === 'all' || item.dataset.category === category) {
-          item.style.display = 'flex';
-        } else {
-          item.style.display = 'none';
-        }
-      });
     }
 
     function openSearch() {
@@ -405,15 +511,16 @@
     function searchContent() {
       const query = document.getElementById('search-input').value.toLowerCase();
       const resultsBox = document.getElementById('search-results');
-      const posts = Array.from(document.querySelectorAll('.blog-item h3')).map(el => el.innerText);
-      const filtered = posts.filter(title => title.toLowerCase().includes(query));
-      
+      const filtered = BLOG_POSTS.filter(p =>
+        p.title.toLowerCase().includes(query) || p.label.toLowerCase().includes(query)
+      );
+
       if (!query) {
-        resultsBox.innerHTML = '<p class="font-mono text-xs text-gray-500">Start typing to filter posts and sections...</p>';
+        resultsBox.innerHTML = '<p class="font-mono text-xs text-gray-500">Start typing to search across all blogs...</p>';
         return;
       }
       resultsBox.innerHTML = filtered.length
-        ? filtered.map(t => `<a href="#blogs" onclick="closeSearch()" class="block p-2 rounded hover:bg-gray-100 dark:hover:bg-gray-800 text-xs font-medium">${t}</a>`).join('')
+        ? filtered.map(p => `<button onclick="openArticle('${p.id}'); closeSearch()" class="w-full text-left block p-2 rounded hover:bg-gray-100 dark:hover:bg-gray-800 text-xs font-medium"><span class="font-mono text-[10px] opacity-70">[${p.label}]</span> ${p.title}</button>`).join('')
         : '<p class="font-mono text-xs text-gray-500">No matching posts found.</p>';
     }
 
@@ -421,6 +528,15 @@
       e.preventDefault();
       document.getElementById('form-status').classList.remove('hidden');
       e.target.reset();
+    }
+
+    // Initialize on load
+    initBlogs();
+    const initialHash = window.location.hash.replace('#', '') || 'home';
+    if (initialHash.startsWith('post/')) {
+      openArticle(initialHash.replace('post/', ''), false);
+    } else {
+      navigateTo(initialHash, false);
     }
   </script>
 </body>
