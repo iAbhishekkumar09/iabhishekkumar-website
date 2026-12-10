@@ -1,0 +1,32 @@
+[
+  {
+    "id": "gam-dv360-discrepancy",
+    "category": "technical",
+    "date": "Dec 2026",
+    "title": "Troubleshooting Discrepancies Across GAM, DV360 & Third-Party Trackers",
+    "content": [
+      "In programmatic advertising, impression and click discrepancies between ad servers like Google Ad Manager (GAM) and DSPs like DV360 are common—but knowing where to look saves hours of firefighting.",
+      "Always start by verifying cache-busters (macros), timezone alignment (UTC vs. local advertiser timezone), and iframe vs. JavaScript tag behavior."
+    ]
+  },
+  {
+    "id": "modern-thrillers-cinema",
+    "category": "movies",
+    "date": "Dec 2026",
+    "title": "What Makes Modern Thrillers Work? Pacing, Sound & Visual Storytelling",
+    "content": [
+      "Great cinema rarely relies on jump scares or loud background scores alone. The most memorable thrillers build tension through editing rhythm, silence, and character motivation.",
+      "Here we break down recent releases, box office trends, and behind-the-scenes filmmaking choices."
+    ]
+  },
+  {
+    "id": "weekend-food-travel-pune",
+    "category": "generic",
+    "date": "Dec 2026",
+    "title": "Exploring Hidden Food Spots & Weekend Drives Around Pune",
+    "content": [
+      "Stepping away from screens and campaign dashboards over the weekend often leads to the best discoveries—whether it is a quiet hill viewpoint or an underrated local café.",
+      "This is your Generic blog space: write freely about travel experiences, food reviews, trending news, or everyday observations."
+    ]
+  }
+]
