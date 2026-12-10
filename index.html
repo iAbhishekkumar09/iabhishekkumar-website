@@ -1,1 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhishek Kumar — Work, Tech & Movie Reviews</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            darkbg: '#0d1117',
+            darkcard: '#161b22',
+            darkborder: '#30363d',
+            accent: '#58a6ff'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .terminal-cursor::after {
+      content: '▋';
+      animation: blink 1s step-start infinite;
+      margin-left: 4px;
+      color: #58a6ff;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-darkbg dark:text-gray-200 font-sans antialiased transition-colors duration-200">
 
+  <!-- Top Navigation Bar (Similar to reference style with your custom menus) -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-gray-50/85 dark:bg-darkbg/85 border-b border-gray-200 dark:border-darkborder">
+    <div class="max-w-4xl mx-auto px-5 h-16 flex items-center justify-between">
+      <!-- Brand / Terminal Prompt -->
+      <a href="#home" class="font-mono text-sm sm:text-base font-semibold tracking-tight text-gray-900 dark:text-white flex items-center gap-1">
+        <span class="text-blue-600 dark:text-accent">~/</span>iabhishek
+      </a>
+
+      <!-- Custom Navigation Menu -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600 dark:text-gray-400">
+        <a href="#home" class="hover:text-gray-900 dark:hover:text-white transition">Home</a>
+        <a href="#work" class="hover:text-gray-900 dark:hover:text-white transition">Work & Tools</a>
+        <a href="#projects" class="hover:text-gray-900 dark:hover:text-white transition">Projects</a>
+        <a href="#blogs" class="hover:text-gray-900 dark:hover:text-white transition">Blogs</a>
+        <a href="#contact" class="hover:text-gray-900 dark:hover:text-white transition">Contact</a>
+      </nav>
+
+      <!-- Actions: Quick Search & Theme Toggle -->
+      <div class="flex items-center gap-2">
+        <button onclick="openSearch()" class="hidden sm:flex items-center gap-2 px-2.5 py-1.5 text-xs font-mono rounded-md border border-gray-300 dark:border-darkborder bg-white dark:bg-darkcard text-gray-500 dark:text-gray-400 hover:border-gray-400 dark:hover:border-gray-500 transition">
+          <span>Search</span>
+          <kbd class="px-1.5 py-0.5 text-[10px] bg-gray-100 dark:bg-gray-800 rounded">Ctrl K</kbd>
+        </button>
+
+        <button onclick="toggleTheme()" aria-label="Toggle Theme" class="p-2 rounded-md border border-gray-300 dark:border-darkborder bg-white dark:bg-darkcard text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+          <span id="theme-icon">☀️</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-md border border-gray-300 dark:border-darkborder text-gray-700 dark:text-gray-300">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard px-5 py-4 space-y-3 text-sm font-medium">
+      <a href="#home" onclick="toggleMobileMenu()" class="block hover:text-blue-500">Home</a>
+      <a href="#work" onclick="toggleMobileMenu()" class="block hover:text-blue-500">Work & Tools</a>
+      <a href="#projects" onclick="toggleMobileMenu()" class="block hover:text-blue-500">Projects</a>
+      <a href="#blogs" onclick="toggleMobileMenu()" class="block hover:text-blue-500">Blogs</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block hover:text-blue-500">Contact</a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-5 py-12 space-y-20">
+
+    <!-- 1. HERO / HOME SECTION -->
+    <section id="home" class="flex flex-col-reverse md:flex-row items-start md:items-center justify-between gap-8 pt-4">
+      <div class="space-y-5 flex-1">
+        <p class="font-mono text-sm text-blue-600 dark:text-accent terminal-cursor">> Hello, World.</p>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">
+          I'm Abhishek Kumar.
+        </h1>
+        <p class="text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+          Online, I go by <span class="font-mono text-sm px-1.5 py-0.5 rounded bg-gray-200 dark:bg-darkcard text-gray-900 dark:text-accent">@iabhishekKumar</span>. Welcome to my digital space where I document what I build, the tools I work with, and my thoughts on technology and cinema.
+        </p>
+        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+          When I'm not working on projects or exploring new tech workflows, I run a YouTube channel and write deep-dive movie reviews, storytelling breakdowns, and personal essays.
+        </p>
+
+        <!-- Quick Social Badges -->
+        <div class="flex flex-wrap items-center gap-3 pt-2 font-mono text-xs">
+          <a href="#contact" class="px-3 py-1.5 rounded-md bg-gray-900 text-white dark:bg-white dark:text-gray-900 font-semibold hover:opacity-90 transition">Get in Touch</a>
+          <a href="#blogs" class="px-3 py-1.5 rounded-md border border-gray-300 dark:border-darkborder hover:border-gray-500 transition">Read Blogs →</a>
+        </div>
+      </div>
+
+      <!-- Profile Avatar Placeholder -->
+      <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl border-2 border-gray-300 dark:border-darkborder bg-gray-200 dark:bg-darkcard flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+        <!-- Replace src below with your actual photo URL later -->
+        <span class="font-mono text-xs text-gray-500 dark:text-gray-400 text-center px-2">Your Photo<br/>(Add URL)</span>
+      </div>
+    </section>
+
+    <hr class="border-gray-200 dark:border-darkborder" />
+
+    <!-- 2. WORK & TOOLS SECTION -->
+    <section id="work" class="space-y-6">
+      <div>
+        <span class="font-mono text-xs text-blue-600 dark:text-accent">./experience-and-stack</span>
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mt-1">Work & Tools</h2>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">An overview of what I do, how I work, and the tools I rely on daily.</p>
+      </div>
+
+      <!-- Work Summary Cards -->
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="p-5 rounded-xl border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-gray-900 dark:text-white">Core Role / Domain</h3>
+            <span class="font-mono text-xs text-gray-500">Present</span>
+          </div>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            Describe your primary work here — e.g., building scalable workflows, managing systems, content strategy, or software development.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-xl border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-gray-900 dark:text-white">Content & YouTube Creator</h3>
+            <span class="font-mono text-xs text-blue-600 dark:text-accent">Creator</span>
+          </div>
+          <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+            Producing video essays, tech breakdowns, and honest movie reviews across YouTube and written blogs.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tools & Skills Pills -->
+      <div class="pt-2 space-y-3">
+        <h3 class="font-mono text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">Tools & Technologies I Work With</h3>
+        <div class="flex flex-wrap gap-2 font-mono text-xs">
+          <span class="px-3 py-1.5 rounded-md border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard">Git & GitHub</span>
+          <span class="px-3 py-1.5 rounded-md border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard">VS Code</span>
+          <span class="px-3 py-1.5 rounded-md border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard">HTML / CSS / JS</span>
+          <span class="px-3 py-1.5 rounded-md border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard">Linux / Terminal</span>
+          <span class="px-3 py-1.5 rounded-md border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard">Video Editing</span>
+          <span class="px-3 py-1.5 rounded-md border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard">SEO & Analytics</span>
+          <span class="px-3 py-1.5 rounded-md border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard">+ Add Your Tools</span>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-gray-200 dark:border-darkborder" />
+
+    <!-- 3. PROJECTS SECTION -->
+    <section id="projects" class="space-y-6">
+      <div>
+        <span class="font-mono text-xs text-blue-600 dark:text-accent">./projects</span>
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mt-1">Featured Projects</h2>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Selected works, experiments, and builds.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <!-- Project 1 -->
+        <article class="p-5 rounded-xl border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard hover:border-gray-400 dark:hover:border-gray-500 transition flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold text-gray-900 dark:text-white">iabhishekkumar.com</h3>
+              <span class="font-mono text-xs text-green-600 dark:text-green-400">Live</span>
+            </div>
+            <p class="text-sm text-gray-600 dark:text-gray-400">
+              My personal portfolio and dual-category blogging hub built for speed, minimalism, and clean reading experience.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-gray-800 font-mono text-xs text-gray-500">
+            <span>HTML • Tailwind • GitHub</span>
+            <a href="#home" class="text-blue-600 dark:text-accent hover:underline">View →</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="p-5 rounded-xl border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard hover:border-gray-400 dark:hover:border-gray-500 transition flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold text-gray-900 dark:text-white">YouTube & Media Hub</h3>
+              <span class="font-mono text-xs text-blue-600 dark:text-accent">Channel</span>
+            </div>
+            <p class="text-sm text-gray-600 dark:text-gray-400">
+              Curated video reviews, breakdowns, and commentary connecting visual storytelling with written analysis.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-gray-800 font-mono text-xs text-gray-500">
+            <span>YouTube • Content</span>
+            <a href="#contact" class="text-blue-600 dark:text-accent hover:underline">Watch →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <hr class="border-gray-200 dark:border-darkborder" />
+
+    <!-- 4. DUAL-CATEGORY BLOGS SECTION (TECH & MOVIES) -->
+    <section id="blogs" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs text-blue-600 dark:text-accent">./featured-posts</span>
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mt-1">Blogs & Writing</h2>
+          <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Divided into two worlds: Tech/Work and Movie Reviews.</p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="inline-flex p-1 rounded-lg border border-gray-200 dark:border-darkborder bg-gray-100 dark:bg-darkcard font-mono text-xs">
+          <button onclick="filterBlogs('all')" id="tab-all" class="blog-tab px-3 py-1.5 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white shadow-sm transition">All</button>
+          <button onclick="filterBlogs('tech')" id="tab-tech" class="blog-tab px-3 py-1.5 rounded-md text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition">Tech & Work</button>
+          <button onclick="filterBlogs('movies')" id="tab-movies" class="blog-tab px-3 py-1.5 rounded-md text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition">Movie Reviews</button>
+        </div>
+      </div>
+
+      <!-- Blog Posts List (Minimalist Archive Style like pankaj.xyz) -->
+      <div id="blog-list" class="divide-y divide-gray-200 dark:divide-darkborder border-t border-b border-gray-200 dark:border-darkborder">
+        
+        <!-- Tech Blog Item -->
+        <article data-category="tech" class="blog-item py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">Tech & Work</span>
+              <span class="font-mono text-xs text-gray-500">Dec 2026</span>
+            </div>
+            <h3 class="text-base font-medium text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-accent transition">
+              <a href="#blogs">How I Built My Personal Portfolio & Blog Workflow from Scratch</a>
+            </h3>
+          </div>
+          <span class="font-mono text-xs text-gray-400 group-hover:translate-x-1 transition-transform">Read →</span>
+        </article>
+
+        <!-- Movie Review Item -->
+        <article data-category="movies" class="blog-item py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">Movie Review</span>
+              <span class="font-mono text-xs text-gray-500">Dec 2026</span>
+            </div>
+            <h3 class="text-base font-medium text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-accent transition">
+              <a href="#blogs">What Makes Modern Sci-Fi Cinema Feel Grounded? (Review & Breakdown)</a>
+            </h3>
+          </div>
+          <span class="font-mono text-xs text-gray-400 group-hover:translate-x-1 transition-transform">Read →</span>
+        </article>
+
+        <!-- Tech Blog Item 2 -->
+        <article data-category="tech" class="blog-item py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">Tech & Work</span>
+              <span class="font-mono text-xs text-gray-500">Nov 2026</span>
+            </div>
+            <h3 class="text-base font-medium text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-accent transition">
+              <a href="#blogs">My Essential Daily Toolkit for Productivity & Automation</a>
+            </h3>
+          </div>
+          <span class="font-mono text-xs text-gray-400 group-hover:translate-x-1 transition-transform">Read →</span>
+        </article>
+
+        <!-- Movie Review Item 2 -->
+        <article data-category="movies" class="blog-item py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">Movie Review</span>
+              <span class="font-mono text-xs text-gray-500">Nov 2026</span>
+            </div>
+            <h3 class="text-base font-medium text-gray-900 dark:text-gray-100 group-hover:text-blue-600 dark:group-hover:text-accent transition">
+              <a href="#blogs">Top Underrated Thrillers Worth Watching This Weekend</a>
+            </h3>
+          </div>
+          <span class="font-mono text-xs text-gray-400 group-hover:translate-x-1 transition-transform">Read →</span>
+        </article>
+
+      </div>
+    </section>
+
+    <hr class="border-gray-200 dark:border-darkborder" />
+
+    <!-- 5. CONTACT & SOCIALS SECTION -->
+    <section id="contact" class="space-y-6">
+      <div>
+        <span class="font-mono text-xs text-blue-600 dark:text-accent">./connect</span>
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mt-1">Contact & Socials</h2>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Connect with me across platforms or drop a direct message.</p>
+      </div>
+
+      <!-- Social Links Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 font-mono text-xs">
+        <a href="https://linkedin.com" target="_blank" class="p-3.5 rounded-lg border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard hover:border-blue-500 transition text-center">
+          LinkedIn ↗
+        </a>
+        <a href="https://youtube.com" target="_blank" class="p-3.5 rounded-lg border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard hover:border-red-500 transition text-center">
+          YouTube ↗
+        </a>
+        <a href="https://instagram.com" target="_blank" class="p-3.5 rounded-lg border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard hover:border-pink-500 transition text-center">
+          Instagram ↗
+        </a>
+        <a href="https://x.com" target="_blank" class="p-3.5 rounded-lg border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard hover:border-gray-400 transition text-center">
+          X / Twitter ↗
+        </a>
+        <a href="https://facebook.com" target="_blank" class="col-span-2 sm:col-span-1 p-3.5 rounded-lg border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard hover:border-blue-600 transition text-center">
+          Facebook ↗
+        </a>
+      </div>
+
+      <!-- Direct Contact Box -->
+      <form onsubmit="handleContact(event)" class="p-5 rounded-xl border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input type="text" required placeholder="Your Name" class="w-full px-3.5 py-2 text-sm rounded-md border border-gray-300 dark:border-darkborder bg-gray-50 dark:bg-darkbg focus:outline-none focus:border-blue-500" />
+          <input type="email" required placeholder="Your Email" class="w-full px-3.5 py-2 text-sm rounded-md border border-gray-300 dark:border-darkborder bg-gray-50 dark:bg-darkbg focus:outline-none focus:border-blue-500" />
+        </div>
+        <textarea rows="3" required placeholder="Write your message..." class="w-full px-3.5 py-2 text-sm rounded-md border border-gray-300 dark:border-darkborder bg-gray-50 dark:bg-darkbg focus:outline-none focus:border-blue-500"></textarea>
+        <button type="submit" class="px-4 py-2 text-xs font-mono font-semibold rounded-md bg-blue-600 text-white hover:bg-blue-700 transition">
+          Send Message →
+        </button>
+        <p id="form-status" class="hidden font-mono text-xs text-green-500">✓ Thanks! Message preview submitted.</p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-200 dark:border-darkborder py-8 mt-12">
+    <div class="max-w-4xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-gray-500">
+      <p>© 2026 iabhishekkumar.com — All rights reserved.</p>
+      <p>Crafted by Abhishek Kumar</p>
+    </div>
+  </footer>
+
+  <!-- Quick Search Modal (Ctrl + K) -->
+  <div id="search-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-start justify-center pt-24 px-4">
+    <div class="w-full max-w-lg rounded-xl border border-gray-300 dark:border-darkborder bg-white dark:bg-darkcard shadow-2xl overflow-hidden">
+      <div class="p-3 border-b border-gray-200 dark:border-darkborder flex items-center gap-2">
+        <span class="font-mono text-xs text-gray-400">🔍</span>
+        <input id="search-input" onkeyup="searchContent()" type="text" placeholder="Search blogs, projects, or tools..." class="w-full bg-transparent text-sm focus:outline-none text-gray-900 dark:text-white" />
+        <button onclick="closeSearch()" class="font-mono text-xs px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-500">Esc</button>
+      </div>
+      <div id="search-results" class="p-3 max-h-60 overflow-y-auto text-sm text-gray-600 dark:text-gray-400 space-y-2">
+        <p class="font-mono text-xs text-gray-500">Start typing to filter posts and sections...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dark / Light Mode Toggle
+    function toggleTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        icon.textContent = '🌙';
+      } else {
+        html.classList.add('dark');
+        icon.textContent = '☀️';
+      }
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // Dual Blog Category Filter (All / Tech / Movies)
+    function filterBlogs(category) {
+      const items = document.querySelectorAll('.blog-item');
+      const tabs = document.querySelectorAll('.blog-tab');
+      
+      tabs.forEach(tab => {
+        tab.classList.remove('bg-white', 'dark:bg-gray-800', 'text-gray-900', 'dark:text-white', 'shadow-sm');
+        tab.classList.add('text-gray-600', 'dark:text-gray-400');
+      });
+
+      const activeTab = document.getElementById('tab-' + category);
+      activeTab.classList.add('bg-white', 'dark:bg-gray-800', 'text-gray-900', 'dark:text-white', 'shadow-sm');
+      activeTab.classList.remove('text-gray-600', 'dark:text-gray-400');
+
+      items.forEach(item => {
+        if (category === 'all' || item.dataset.category === category) {
+          item.style.display = 'flex';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    // Ctrl+K Search Modal
+    function openSearch() {
+      document.getElementById('search-modal').classList.remove('hidden');
+      document.getElementById('search-input').focus();
+    }
+    function closeSearch() {
+      document.getElementById('search-modal').classList.add('hidden');
+    }
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSearch();
+      } else if (e.key === 'Escape') {
+        closeSearch();
+      }
+    });
+
+    function searchContent() {
+      const query = document.getElementById('search-input').value.toLowerCase();
+      const resultsBox = document.getElementById('search-results');
+      const posts = Array.from(document.querySelectorAll('.blog-item h3')).map(el => el.innerText);
+      const filtered = posts.filter(title => title.toLowerCase().includes(query));
+      
+      if (!query) {
+        resultsBox.innerHTML = '<p class="font-mono text-xs text-gray-500">Start typing to filter posts and sections...</p>';
+        return;
+      }
+      resultsBox.innerHTML = filtered.length
+        ? filtered.map(t => `<a href="#blogs" onclick="closeSearch()" class="block p-2 rounded hover:bg-gray-100 dark:hover:bg-gray-800 text-xs font-medium">${t}</a>`).join('')
+        : '<p class="font-mono text-xs text-gray-500">No matching posts found.</p>';
+    }
+
+    // Contact Form Preview Handler
+    function handleContact(e) {
+      e.preventDefault();
+      document.getElementById('form-status').classList.remove('hidden');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
