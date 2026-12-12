@@ -15,173 +15,116 @@
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            darkbg: '#0d1117',
-            darkcard: '#161b22',
-            darkborder: '#30363d',
-            accent: '#58a6ff'
-          }
+          fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+          colors: { darkbg: '#0d1117', darkcard: '#161b22', darkborder: '#30363d', accent: '#58a6ff' }
         }
       }
     }
   </script>
-  <style>
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 9999px; }
-  </style>
 </head>
-<body class="min-h-screen bg-gray-50 text-gray-900 dark:bg-darkbg dark:text-gray-200 font-sans antialiased transition-colors duration-200">
+<body class="min-h-screen bg-gray-50 text-gray-900 dark:bg-darkbg dark:text-gray-200 font-sans antialiased">
 
-  <!-- Top Header -->
   <header class="sticky top-0 z-30 backdrop-blur-md bg-gray-50/90 dark:bg-darkbg/90 border-b border-gray-200 dark:border-darkborder">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3 min-w-0">
-        <a href="../index.html#projects" class="font-mono text-xs px-2.5 py-1.5 rounded-md border border-gray-300 dark:border-darkborder bg-white dark:bg-darkcard text-gray-700 dark:text-gray-300 hover:border-blue-500 dark:hover:border-accent transition shrink-0">
-          ← Back to Portfolio
-        </a>
-        <div class="truncate">
-          <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-base font-bold text-gray-900 dark:text-white truncate">AdOps Pacing & Campaign Monitor</h1>
-            <span id="data-source-badge" class="hidden sm:inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">Live Dataset (39 Line Items)</span>
-          </div>
+        <a href="../index.html#projects" class="font-mono text-xs px-2.5 py-1.5 rounded-md border border-gray-300 dark:border-darkborder bg-white dark:bg-darkcard hover:border-blue-500 transition shrink-0">← Back to Portfolio</a>
+        <div class="flex items-center gap-2 truncate">
+          <h1 class="text-sm sm:text-base font-bold text-gray-900 dark:text-white truncate">AdOps Pacing & Campaign Monitor</h1>
+          <span id="data-source-badge" class="hidden sm:inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">Loading...</span>
         </div>
       </div>
 
-      <!-- Actions -->
       <div class="flex items-center gap-2 shrink-0">
-        <label class="cursor-pointer font-mono text-xs px-3 py-1.5 rounded-md bg-blue-600 text-white hover:bg-blue-700 font-medium transition flex items-center gap-1.5">
-          <span>↑ Upload Sheet</span>
+        <label class="cursor-pointer font-mono text-xs px-3 py-1.5 rounded-md bg-blue-600 text-white hover:bg-blue-700 font-medium transition">
+          ↑ Upload Sheet
           <input type="file" id="sheet-upload" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleFileUpload(event)" />
         </label>
-
-        <button onclick="openSyncModal()" class="hidden md:flex font-mono text-xs px-3 py-1.5 rounded-md border border-gray-300 dark:border-darkborder bg-white dark:bg-darkcard hover:border-gray-400 transition items-center gap-1.5 cursor-pointer">
-          <span>⟳ Google Sheet Sync</span>
-        </button>
-
-        <button onclick="resetToDefault()" id="reset-btn" class="hidden font-mono text-xs px-2.5 py-1.5 rounded-md border border-amber-400/50 text-amber-600 dark:text-amber-400 hover:bg-amber-500/10 transition cursor-pointer" title="Reset to default dataset">
-          Reset
-        </button>
-
-        <button onclick="toggleTheme()" aria-label="Toggle Theme" class="p-1.5 rounded-md border border-gray-300 dark:border-darkborder bg-white dark:bg-darkcard text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition cursor-pointer">
-          <span id="theme-icon">☀️</span>
-        </button>
+        <button onclick="openSyncModal()" class="hidden md:inline-flex font-mono text-xs px-3 py-1.5 rounded-md border border-gray-300 dark:border-darkborder bg-white dark:bg-darkcard cursor-pointer">⟳ Google Sheet Sync</button>
+        <button onclick="resetToDefault()" id="reset-btn" class="hidden font-mono text-xs px-2.5 py-1.5 rounded-md border border-amber-400/50 text-amber-500 cursor-pointer">Reset</button>
+        <button onclick="toggleTheme()" class="p-1.5 rounded-md border border-gray-300 dark:border-darkborder bg-white dark:bg-darkcard cursor-pointer"><span id="theme-icon">☀️</span></button>
       </div>
     </div>
   </header>
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-
-    <!-- Reporting Period Quick Switcher -->
+    <!-- Reporting Period Switcher -->
     <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard">
-      <div class="flex items-center gap-2">
-        <span class="font-mono text-xs text-gray-500 dark:text-gray-400">REPORTING CYCLE:</span>
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="font-mono text-xs text-gray-500">REPORTING CYCLE:</span>
         <div id="period-pills" class="flex flex-wrap items-center gap-1.5 font-mono text-xs"></div>
       </div>
-      <span class="font-mono text-[11px] text-gray-500">Switch between Active Weekly Pacing & Historical Completed Archives</span>
+      <span class="font-mono text-[11px] text-gray-500">Toggle Live Weekly Pacing & Historical Completed Archives</span>
     </section>
 
-    <!-- Executive KPI Cards -->
+    <!-- KPI Cards -->
     <section class="grid grid-cols-2 lg:grid-cols-6 gap-3 sm:gap-4">
       <div class="p-4 rounded-xl border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard">
-        <p class="font-mono text-[11px] text-gray-500 dark:text-gray-400">BOOKED IMPS</p>
+        <p class="font-mono text-[11px] text-gray-500">BOOKED IMPS</p>
         <p id="kpi-booked-imps" class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mt-1">0</p>
         <p id="kpi-campaigns-count" class="font-mono text-[11px] text-blue-600 dark:text-accent mt-1">0 Campaigns</p>
       </div>
-
       <div class="p-4 rounded-xl border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard">
-        <p class="font-mono text-[11px] text-gray-500 dark:text-gray-400">DELIVERED IMPS</p>
+        <p class="font-mono text-[11px] text-gray-500">DELIVERED IMPS</p>
         <p id="kpi-delivered-imps" class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mt-1">0</p>
         <p id="kpi-ctr" class="font-mono text-[11px] text-gray-500 mt-1">Avg CTR: 0.00%</p>
       </div>
-
       <div class="p-4 rounded-xl border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard">
-        <p class="font-mono text-[11px] text-gray-500 dark:text-gray-400">DELIVERY RATIO</p>
+        <p class="font-mono text-[11px] text-gray-500">DELIVERY RATIO</p>
         <p id="kpi-pacing" class="text-lg sm:text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">0%</p>
-        <p id="kpi-alerts-count" class="font-mono text-[11px] text-amber-600 dark:text-amber-400 mt-1">0 Under-pacing</p>
+        <p id="kpi-alerts-count" class="font-mono text-[11px] text-amber-500 mt-1">0 Under-pacing</p>
       </div>
-
       <div class="p-4 rounded-xl border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard">
-        <p class="font-mono text-[11px] text-gray-500 dark:text-gray-400">BOOKED REVENUE</p>
+        <p class="font-mono text-[11px] text-gray-500">BOOKED REVENUE</p>
         <p id="kpi-rev-booked" class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mt-1">$0</p>
         <p id="kpi-rev-delivered" class="font-mono text-[11px] text-gray-500 mt-1">Deliv: $0</p>
       </div>
-
       <div class="p-4 rounded-xl border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard">
-        <p class="font-mono text-[11px] text-gray-500 dark:text-gray-400">VENDOR (DSP) COST</p>
+        <p class="font-mono text-[11px] text-gray-500">VENDOR (DSP) COST</p>
         <p id="kpi-vendor-cost" class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mt-1">$0</p>
         <p class="font-mono text-[11px] text-gray-500 mt-1">Media Spend</p>
       </div>
-
       <div class="p-4 rounded-xl border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard">
-        <p class="font-mono text-[11px] text-gray-500 dark:text-gray-400">ACTUAL NET REV</p>
+        <p class="font-mono text-[11px] text-gray-500">ACTUAL NET REV</p>
         <p id="kpi-actual-rev" class="text-lg sm:text-xl font-bold text-blue-600 dark:text-accent mt-1">$0</p>
-        <p id="kpi-margin" class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 mt-1">Margin: 0%</p>
+        <p id="kpi-margin" class="font-mono text-[11px] text-emerald-500 mt-1">Margin: 0%</p>
       </div>
     </section>
 
-    <!-- Visual Breakdown Row -->
+    <!-- Visual Breakdown -->
     <section class="grid md:grid-cols-2 gap-4">
       <div class="p-5 rounded-xl border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-semibold text-gray-900 dark:text-white">Platform Delivery Breakdown</h2>
-          <span class="font-mono text-[11px] text-gray-500">Delivered Impressions</span>
-        </div>
+        <div class="flex justify-between"><h2 class="text-sm font-semibold">Platform Delivery Breakdown</h2><span class="font-mono text-[11px] text-gray-500">Delivered Imps</span></div>
         <div id="platform-bars" class="space-y-3 pt-1"></div>
       </div>
-
       <div class="p-5 rounded-xl border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-semibold text-gray-900 dark:text-white">Pacing & Historical Diagnostics</h2>
-          <span class="font-mono text-[11px] text-blue-600 dark:text-accent">Auto-Insights</span>
-        </div>
+        <div class="flex justify-between"><h2 class="text-sm font-semibold">Pacing & Historical Diagnostics</h2><span class="font-mono text-[11px] text-blue-600 dark:text-accent">Auto-Insights</span></div>
         <div id="insights-box" class="space-y-2.5 text-xs"></div>
       </div>
     </section>
 
-    <!-- Filter Bar -->
-    <section class="p-4 rounded-xl border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
-      <div class="flex-1">
-        <input id="search-filter" oninput="applyFilters()" type="text" placeholder="Search Campaign Name, IO, Line Item, Sales, or CS..." class="w-full px-3.5 py-2 text-sm rounded-lg border border-gray-300 dark:border-darkborder bg-gray-50 dark:bg-darkbg focus:outline-none focus:border-blue-500" />
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
-        <select id="filter-campaign" onchange="applyFilters()" class="px-3 py-2 rounded-lg border border-gray-300 dark:border-darkborder bg-gray-50 dark:bg-darkbg max-w-[220px]">
-          <option value="all">All Campaigns</option>
-        </select>
-
-        <select id="filter-manager" onchange="applyFilters()" class="px-3 py-2 rounded-lg border border-gray-300 dark:border-darkborder bg-gray-50 dark:bg-darkbg">
-          <option value="all">All Managers</option>
-        </select>
-
-        <select id="filter-platform" onchange="applyFilters()" class="px-3 py-2 rounded-lg border border-gray-300 dark:border-darkborder bg-gray-50 dark:bg-darkbg">
-          <option value="all">All Platforms</option>
-        </select>
-
+    <!-- Filters -->
+    <section class="p-4 rounded-xl border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard flex flex-col lg:flex-row gap-3">
+      <input id="search-filter" oninput="applyFilters()" type="text" placeholder="Search Campaign, IO, Line Item, Sales, or CS..." class="flex-1 px-3.5 py-2 text-sm rounded-lg border border-gray-300 dark:border-darkborder bg-gray-50 dark:bg-darkbg focus:outline-none focus:border-blue-500" />
+      <div class="flex flex-wrap gap-2 font-mono text-xs">
+        <select id="filter-campaign" onchange="applyFilters()" class="px-3 py-2 rounded-lg border border-gray-300 dark:border-darkborder bg-gray-50 dark:bg-darkbg max-w-[220px]"><option value="all">All Campaigns</option></select>
+        <select id="filter-manager" onchange="applyFilters()" class="px-3 py-2 rounded-lg border border-gray-300 dark:border-darkborder bg-gray-50 dark:bg-darkbg"><option value="all">All Managers</option></select>
+        <select id="filter-platform" onchange="applyFilters()" class="px-3 py-2 rounded-lg border border-gray-300 dark:border-darkborder bg-gray-50 dark:bg-darkbg"><option value="all">All Platforms</option></select>
         <select id="filter-status" onchange="applyFilters()" class="px-3 py-2 rounded-lg border border-gray-300 dark:border-darkborder bg-gray-50 dark:bg-darkbg">
-          <option value="all">All Status</option>
-          <option value="Live">Live</option>
-          <option value="Completed">Completed</option>
-          <option value="underpacing">Under-Pacing (<70%)</option>
+          <option value="all">All Status</option><option value="Live">Live</option><option value="Completed">Completed</option><option value="underpacing">Under-Pacing (<70%)</option>
         </select>
       </div>
     </section>
 
-    <!-- Campaign Line Items Table -->
+    <!-- Table -->
     <section class="rounded-xl border border-gray-200 dark:border-darkborder bg-white dark:bg-darkcard overflow-hidden">
-      <div class="px-5 py-3.5 border-b border-gray-200 dark:border-darkborder flex items-center justify-between">
-        <h2 class="text-sm font-semibold text-gray-900 dark:text-white">Campaign & Line Item Monitoring</h2>
+      <div class="px-5 py-3.5 border-b border-gray-200 dark:border-darkborder flex justify-between">
+        <h2 class="text-sm font-semibold">Campaign & Line Item Monitoring</h2>
         <span id="table-count" class="font-mono text-xs text-gray-500">Showing 0 items</span>
       </div>
-
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs">
           <thead>
-            <tr class="border-b border-gray-200 dark:border-darkborder bg-gray-50 dark:bg-darkbg/60 font-mono text-[11px] text-gray-500 dark:text-gray-400">
+            <tr class="border-b border-gray-200 dark:border-darkborder bg-gray-50 dark:bg-darkbg/60 font-mono text-[11px] text-gray-500">
               <th class="py-3 px-4">Campaign & Line Item</th>
               <th class="py-3 px-3">Owners (Ops / Sales / CS)</th>
               <th class="py-3 px-3">Platform</th>
@@ -197,91 +140,48 @@
         </table>
       </div>
     </section>
-
   </main>
 
-  <!-- Campaign Detail Modal -->
+  <!-- Detail Modal -->
   <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-2xl rounded-2xl border border-gray-300 dark:border-darkborder bg-white dark:bg-darkcard shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
       <div class="px-6 py-4 border-b border-gray-200 dark:border-darkborder flex items-start justify-between gap-4">
         <div>
-          <span id="modal-io" class="font-mono text-xs text-blue-600 dark:text-accent">IO_NUMBER</span>
-          <h3 id="modal-campaign" class="text-lg font-bold text-gray-900 dark:text-white mt-0.5">Campaign Name</h3>
-          <p id="modal-line-item" class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Line Item</p>
+          <span id="modal-io" class="font-mono text-xs text-blue-600 dark:text-accent">IO</span>
+          <h3 id="modal-campaign" class="text-lg font-bold text-gray-900 dark:text-white mt-0.5">Campaign</h3>
+          <p id="modal-line-item" class="text-xs text-gray-500 mt-0.5">Line Item</p>
         </div>
-        <button onclick="closeDetailModal()" class="font-mono text-xs px-2.5 py-1 rounded bg-gray-100 dark:bg-gray-800 text-gray-500 hover:text-gray-900 dark:hover:text-white cursor-pointer">✕ Close</button>
+        <button onclick="closeDetailModal()" class="font-mono text-xs px-2.5 py-1 rounded bg-gray-100 dark:bg-gray-800 cursor-pointer">✕ Close</button>
       </div>
       <div id="modal-content" class="p-6 overflow-y-auto space-y-5 text-sm"></div>
     </div>
   </div>
 
-  <!-- Google Sheet Live Sync Modal -->
+  <!-- Google Sheet Sync Modal -->
   <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-lg rounded-2xl border border-gray-300 dark:border-darkborder bg-white dark:bg-darkcard shadow-2xl p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-gray-900 dark:text-white">Connect Live Google Sheet (CSV)</h3>
-        <button onclick="closeSyncModal()" class="font-mono text-xs text-gray-500 cursor-pointer">✕</button>
-      </div>
-      <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-        In Google Sheets, go to <strong>File → Share → Publish to web</strong>, choose your sheet tab and <strong>Comma-separated values (.csv)</strong>, then paste the generated link below:
-      </p>
-      <input id="gsheet-url" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" class="w-full px-3.5 py-2 text-xs font-mono rounded-lg border border-gray-300 dark:border-darkborder bg-gray-50 dark:bg-darkbg focus:outline-none focus:border-blue-500" />
+      <div class="flex justify-between"><h3 class="text-base font-bold">Connect Live Google Sheet (CSV)</h3><button onclick="closeSyncModal()" class="font-mono text-xs cursor-pointer">✕</button></div>
+      <p class="text-xs text-gray-500">In Google Sheets: <strong>File → Share → Publish to web → CSV</strong> and paste the link below:</p>
+      <input id="gsheet-url" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" class="w-full px-3.5 py-2 text-xs font-mono rounded-lg border border-gray-300 dark:border-darkborder bg-gray-50 dark:bg-darkbg" />
       <div class="flex justify-end gap-2">
         <button onclick="closeSyncModal()" class="px-3.5 py-1.5 text-xs font-mono rounded-md border border-gray-300 dark:border-darkborder cursor-pointer">Cancel</button>
-        <button onclick="syncGoogleSheet()" class="px-4 py-1.5 text-xs font-mono font-semibold rounded-md bg-blue-600 text-white hover:bg-blue-700 cursor-pointer">Sync Now</button>
+        <button onclick="syncGoogleSheet()" class="px-4 py-1.5 text-xs font-mono font-semibold rounded-md bg-blue-600 text-white cursor-pointer">Sync Now</button>
       </div>
     </div>
   </div>
 
   <script>
-    const FALLBACK_DATA = [
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 1","sales":"Priya","cs":"Komal","io":"SW_2025_201714","campaign":"Cyber Annual Program '26 1/2026-12/2026","lineItem":"Audience Extension CPM :: NA","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":296910,"bufferImps":297010,"deliveredImps":299028,"clicks":306,"ctr":0.1,"pacing":100.71,"status":"Completed","revBooked":3562.92,"cpm":12.0,"revDelivered":3588.34,"vendorCpm":3.5,"vendorCost":1046.6,"actualRev":2516.32,"screenshots":"Done","weeklyReport":"Next Monday","notes":"Pacing look good"},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 1","sales":"Priya","cs":"Komal","io":"SW_2025_201714","campaign":"Cyber Annual Program '26 1/2026-12/2026","lineItem":"Spiceworks Native :: NA","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":66053,"bufferImps":66153,"deliveredImps":66156,"clicks":48,"ctr":0.07,"pacing":100.16,"status":"Completed","revBooked":1981.59,"cpm":30.0,"revDelivered":1984.68,"vendorCpm":0.0,"vendorCost":0.0,"actualRev":1981.59,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 1","sales":"Priya","cs":"Komal","io":"SW_2025_201714","campaign":"Cyber Annual Program '26 1/2026-12/2026","lineItem":"Vendor Page Takeover - Value add :: WW","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":1,"bufferImps":101,"deliveredImps":117,"clicks":0,"ctr":0.0,"pacing":11700.0,"status":"Live","revBooked":0.0,"cpm":0.0,"revDelivered":0.0,"vendorCpm":0.0,"vendorCost":0.0,"actualRev":0.0,"screenshots":"Done","weeklyReport":"Next Monday","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"GAM","sales":"Alex Morgan","cs":"Shweta","io":"SW_2026_202130","campaign":"Networks Inc.: Annual Community","lineItem":"Vendor Page Takeover - Value add :: WW","startDate":"2026-01-12","endDate":"12/31/2026","thirdParty":"No","bookedImps":1,"bufferImps":101,"deliveredImps":167,"clicks":0,"ctr":0.0,"pacing":16700.0,"status":"Live","revBooked":0.0,"cpm":0.0,"revDelivered":0.0,"vendorCpm":0.0,"vendorCost":0.0,"actualRev":0.0,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 1","sales":"Rohan","cs":"Komal","io":"[SW_2026_203026]","campaign":"EMEA Intent Content Syndication Campaign","lineItem":"Account Based Audience Extension CPM :: UK","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":17430,"bufferImps":17530,"deliveredImps":10565,"clicks":136,"ctr":1.29,"pacing":60.61,"status":"Live","revBooked":348.6,"cpm":20.0,"revDelivered":211.3,"vendorCpm":6.5,"vendorCost":68.67,"actualRev":279.93,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 1","sales":"Rohan","cs":"Komal","io":"[SW_2026_203026]","campaign":"EMEA Intent Content Syndication Campaign","lineItem":"Account Based Audience Extension CPM :: Ireland","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":17419,"bufferImps":17519,"deliveredImps":6198,"clicks":134,"ctr":2.16,"pacing":35.58,"status":"Live","revBooked":348.38,"cpm":20.0,"revDelivered":123.96,"vendorCpm":6.5,"vendorCost":40.29,"actualRev":308.09,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 1","sales":"Rohan","cs":"Komal","io":"[SW_2026_203026]","campaign":"EMEA Intent Content Syndication Campaign","lineItem":"Account Based Audience Extension CPM :: Denmark","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":13570,"bufferImps":13670,"deliveredImps":7898,"clicks":30,"ctr":0.38,"pacing":58.2,"status":"Live","revBooked":271.4,"cpm":20.0,"revDelivered":157.96,"vendorCpm":6.5,"vendorCost":51.34,"actualRev":220.06,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 1","sales":"Rohan","cs":"Komal","io":"[SW_2026_203026]","campaign":"EMEA Intent Content Syndication Campaign","lineItem":"Account Based Audience Extension CPM :: Sweden","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":17430,"bufferImps":17530,"deliveredImps":9319,"clicks":140,"ctr":1.5,"pacing":53.47,"status":"Live","revBooked":348.6,"cpm":20.0,"revDelivered":186.38,"vendorCpm":6.5,"vendorCost":60.57,"actualRev":288.03,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 1","sales":"Rohan","cs":"Komal","io":"[SW_2026_203026]","campaign":"EMEA Intent Content Syndication Campaign","lineItem":"Account Based Audience Extension CPM :: Norway","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":17430,"bufferImps":17530,"deliveredImps":10085,"clicks":148,"ctr":1.47,"pacing":57.86,"status":"Live","revBooked":348.6,"cpm":20.0,"revDelivered":201.7,"vendorCpm":6.5,"vendorCost":65.55,"actualRev":283.05,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 1","sales":"Rohan","cs":"Komal","io":"[SW_2026_203026]","campaign":"EMEA Intent Content Syndication Campaign","lineItem":"Account Based Audience Extension CPM :: France","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":20770,"bufferImps":20870,"deliveredImps":14316,"clicks":122,"ctr":0.85,"pacing":68.93,"status":"Live","revBooked":415.4,"cpm":20.0,"revDelivered":286.32,"vendorCpm":6.5,"vendorCost":93.05,"actualRev":322.35,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 1","sales":"Rohan","cs":"Komal","io":"[SW_2026_203026]","campaign":"EMEA Intent Content Syndication Campaign","lineItem":"Account Based Audience Extension CPM Value Add :: France","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":70990,"bufferImps":71090,"deliveredImps":44331,"clicks":141,"ctr":0.32,"pacing":62.45,"status":"Live","revBooked":0.0,"cpm":0.0,"revDelivered":0.0,"vendorCpm":6.5,"vendorCost":288.15,"actualRev":-288.15,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"GAM","sales":"Alex Morgan","cs":"John Deo","io":"[SW_2026_203004]","campaign":"Q4 Renewal, High Impact and Standard Media","lineItem":"Targeted Standard IAB :: US","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"Yes","bookedImps":166314,"bufferImps":166414,"deliveredImps":166314,"clicks":11,"ctr":0.01,"pacing":100.0,"status":"Completed","revBooked":8315.7,"cpm":50.0,"revDelivered":8315.7,"vendorCpm":0.0,"vendorCost":0.0,"actualRev":8315.7,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"GAM","sales":"Alex Morgan","cs":"John Deo","io":"[SW_2026_203004]","campaign":"Q4 Renewal, High Impact and Standard Media","lineItem":"Quickslider :: US","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"Yes","bookedImps":250234,"bufferImps":250334,"deliveredImps":175845,"clicks":258,"ctr":0.15,"pacing":70.27,"status":"Live","revBooked":5004.68,"cpm":20.0,"revDelivered":3516.9,"vendorCpm":0.0,"vendorCost":0.0,"actualRev":5004.68,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 2","sales":"Rohan","cs":"John Deo","io":"[SW_2026_202963]","campaign":"ABM Brand Awareness 10/2026-12/2026","lineItem":"Account Based Audience Extension CPM :: NA","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":67642,"bufferImps":67742,"deliveredImps":40934,"clicks":88,"ctr":0.21,"pacing":60.52,"status":"Live","revBooked":1622.06,"cpm":23.98,"revDelivered":981.6,"vendorCpm":6.5,"vendorCost":266.07,"actualRev":1355.98,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 2","sales":"Rohan","cs":"John Deo","io":"[SW_2026_202963]","campaign":"ABM Brand Awareness 10/2026-12/2026","lineItem":"Audience Extension CPM :: EMEA","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":98500,"bufferImps":98600,"deliveredImps":67230,"clicks":276,"ctr":0.41,"pacing":68.25,"status":"Live","revBooked":1181.02,"cpm":11.99,"revDelivered":806.09,"vendorCpm":3.5,"vendorCost":235.31,"actualRev":945.71,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 2","sales":"Rohan","cs":"John Deo","io":"[SW_2026_202963]","campaign":"ABM Brand Awareness 10/2026-12/2026","lineItem":"Audience Extension CPM :: EMEA","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":145980,"bufferImps":146080,"deliveredImps":86144,"clicks":166,"ctr":0.19,"pacing":59.01,"status":"Live","revBooked":1750.3,"cpm":11.99,"revDelivered":1032.87,"vendorCpm":3.5,"vendorCost":301.5,"actualRev":1448.8,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 2","sales":"Rohan","cs":"John Deo","io":"[SW_2026_202963]","campaign":"ABM Brand Awareness 10/2026-12/2026","lineItem":"Account Based Audience Extension CPM :: NA","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":145980,"bufferImps":146080,"deliveredImps":94000,"clicks":102,"ctr":0.11,"pacing":64.39,"status":"Live","revBooked":3500.6,"cpm":23.98,"revDelivered":2254.12,"vendorCpm":6.5,"vendorCost":611.0,"actualRev":2889.6,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Ajay","platform":"DSP 3","sales":"Priya","cs":"Komal","io":"[SW_2026_203196]","campaign":"Next Hero Egypt 11/2026-12/2026","lineItem":"Audience Extension CPM :: Egypt","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":261900,"bufferImps":262000,"deliveredImps":211764,"clicks":1285,"ctr":0.61,"pacing":80.86,"status":"Live","revBooked":3404.7,"cpm":13.0,"revDelivered":2752.93,"vendorCpm":3.5,"vendorCost":741.17,"actualRev":2663.53,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Ajay","platform":"DSP 3","sales":"Priya","cs":"Komal","io":"[SW_2026_203261]","campaign":"Next Hero Egypt 11/2026-12/2026","lineItem":"Audience Extension CPM :: Morocco","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":312317,"bufferImps":312417,"deliveredImps":163129,"clicks":371,"ctr":0.23,"pacing":52.23,"status":"Live","revBooked":4060.12,"cpm":13.0,"revDelivered":2120.68,"vendorCpm":3.5,"vendorCost":570.95,"actualRev":3489.17,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Ajay","platform":"DSP 3","sales":"Priya","cs":"Komal","io":"[SW_2026_203262]","campaign":"Next Hero Egypt 11/2026-12/2026","lineItem":"Audience Extension CPM :: Tunisia","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":130159,"bufferImps":130259,"deliveredImps":84872,"clicks":1147,"ctr":1.35,"pacing":65.21,"status":"Live","revBooked":1692.07,"cpm":13.0,"revDelivered":1103.34,"vendorCpm":3.5,"vendorCost":297.05,"actualRev":1395.02,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Ajay","platform":"DSP 3","sales":"Priya","cs":"Komal","io":"[SW_2026_203260]","campaign":"Next Hero Egypt 11/2026-12/2026","lineItem":"Audience Extension CPM :: Turkey","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":261900,"bufferImps":262000,"deliveredImps":262228,"clicks":918,"ctr":0.35,"pacing":100.13,"status":"Completed","revBooked":3404.7,"cpm":13.0,"revDelivered":3408.96,"vendorCpm":3.5,"vendorCost":917.8,"actualRev":2486.9,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 3","sales":"Gurpreet","cs":"Pawan Singh","io":"[SW_2026_202978]","campaign":"Pretzl Full Funnel ABM Intent Programme","lineItem":"Account Based Audience Extension CPM :: US","startDate":"2026-01-12","endDate":"12/31/2026","thirdParty":"No","bookedImps":144449,"bufferImps":144549,"deliveredImps":37100,"clicks":112,"ctr":0.3,"pacing":25.68,"status":"Live","revBooked":2600.08,"cpm":18.0,"revDelivered":667.8,"vendorCpm":6.5,"vendorCost":241.15,"actualRev":2358.93,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 2","sales":"Gurpreet","cs":"Pawan Singh","io":"[SW_2026_203030]","campaign":"Q4 DE Multitouch 11/2026-12/2026","lineItem":"Audience Extension CPM :: Germany","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":78002,"bufferImps":78102,"deliveredImps":53898,"clicks":241,"ctr":0.45,"pacing":69.1,"status":"Live","revBooked":1903.25,"cpm":24.4,"revDelivered":1315.11,"vendorCpm":3.5,"vendorCost":188.64,"actualRev":1714.61,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 2","sales":"Gurpreet","cs":"Pawan Singh","io":"[SW_2026_203030]","campaign":"Q4 DE Multitouch 11/2026-12/2026","lineItem":"Spiceworks - Premium Targeted Run of Site :: Germany","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":27495,"bufferImps":27595,"deliveredImps":21398,"clicks":4,"ctr":0.02,"pacing":77.83,"status":"Live","revBooked":798.73,"cpm":29.05,"revDelivered":621.61,"vendorCpm":0.0,"vendorCost":0.0,"actualRev":798.73,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 2","sales":"Priya","cs":"Jimmy Singh","io":"[SW_2026_203033]","campaign":"ISG Brand to Demand","lineItem":"Account Based Audience Extension CPM :: NA","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":200389,"bufferImps":200489,"deliveredImps":130000,"clicks":346,"ctr":0.27,"pacing":64.87,"status":"Live","revBooked":5410.5,"cpm":27.0,"revDelivered":3510.0,"vendorCpm":6.5,"vendorCost":845.0,"actualRev":4565.5,"screenshots":"Done","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 3","sales":"Priya","cs":"Pawan Singh","io":"SW_2026_203042","campaign":"EMEA: Pilot","lineItem":"Account Based Audience Extension CPM Value Add :: UK","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":90000,"bufferImps":90100,"deliveredImps":90000,"clicks":273,"ctr":0.3,"pacing":100.0,"status":"Completed","revBooked":0.0,"cpm":0.0,"revDelivered":0.0,"vendorCpm":0.0,"vendorCost":0.0,"actualRev":0.0,"screenshots":"","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 2","sales":"Gurpreet","cs":"Pawan Singh","io":"[SW_2026_203105]","campaign":"Agentic RAG Display","lineItem":"Account Based Audience Extension CPM :: WW","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":274503,"bufferImps":274603,"deliveredImps":100000,"clicks":100,"ctr":0.1,"pacing":36.43,"status":"Live","revBooked":8235.09,"cpm":30.0,"revDelivered":3000.0,"vendorCpm":6.5,"vendorCost":650.0,"actualRev":7585.09,"screenshots":"","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 1","sales":"Rohan","cs":"Shweta","io":"[SW_2026_203036]","campaign":"Labs Incorporated","lineItem":"Account Based Audience Extension CPM :: WW","startDate":"2026-01-12","endDate":"12/31/2026","thirdParty":"No","bookedImps":300000,"bufferImps":300100,"deliveredImps":56059,"clicks":213,"ctr":0.38,"pacing":18.69,"status":"Live","revBooked":8655.0,"cpm":28.85,"revDelivered":1617.3,"vendorCpm":6.5,"vendorCost":364.38,"actualRev":8290.62,"screenshots":"","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Abhishek","platform":"DSP 2","sales":"Rohan","cs":"Komal","io":"[SW_2026_203264]","campaign":"International GmbH","lineItem":"Account Based Audience Extension CPM :: ROW","startDate":"2026-01-12","endDate":"12/18/2026","thirdParty":"No","bookedImps":375000,"bufferImps":375100,"deliveredImps":24842,"clicks":59,"ctr":0.24,"pacing":6.62,"status":"Live","revBooked":9000.0,"cpm":24.0,"revDelivered":596.21,"vendorCpm":6.5,"vendorCost":161.47,"actualRev":8838.53,"screenshots":"","weeklyReport":"","notes":""},
-      {"period":"Dec 2026 (Current)","manager":"Ajay","platform":"GAM","sales":"Patrick Sharma","cs":"Jimmy Singh","io":"25210302","campaign":"SWZD | PMP | Window | Apr - Jun 2026 | US","lineItem":"SWZD | PMP | Window | Apr - Jun 2026 | US","startDate":"2026-01-11","endDate":"11/30/2026","thirdParty":"No","bookedImps":0,"bufferImps":0,"deliveredImps":211764,"clicks":1285,"ctr":0.607,"pacing":0.0,"status":"Live","revBooked":0.0,"cpm":14.0,"revDelivered":0.0,"vendorCpm":0.0,"vendorCost":0.0,"actualRev":0.0,"screenshots":"","weeklyReport":"Next Monday","notes":"PMP Campaign can track on client side."},
-      {"period":"Dec 2026 (Current)","manager":"Ajay","platform":"GAM","sales":"Patrick Sharma","cs":"Jimmy Singh","io":"25210287","campaign":"SWZD | PMP | Window | Apr - Jun 2026 | Australia","lineItem":"SWZD | PMP | Window | Apr - Jun 2026 | Australia","startDate":"2026-01-11","endDate":"11/30/2026","thirdParty":"No","bookedImps":0,"bufferImps":0,"deliveredImps":163129,"clicks":371,"ctr":0.227,"pacing":0.0,"status":"Live","revBooked":0.0,"cpm":14.0,"revDelivered":0.0,"vendorCpm":0.0,"vendorCost":0.0,"actualRev":0.0,"screenshots":"","weeklyReport":"Next Monday","notes":"PMP Campaign can track on client side."},
-      {"period":"Dec 2026 (Current)","manager":"Ajay","platform":"GAM","sales":"Patrick Sharma","cs":"Jimmy Singh","io":"25210299","campaign":"SWZD | PMP | Window | Apr - Jun 2026 | GB","lineItem":"SWZD | PMP | Window | Apr - Jun 2026 | GB","startDate":"2026-01-11","endDate":"11/30/2026","thirdParty":"No","bookedImps":0,"bufferImps":0,"deliveredImps":84872,"clicks":1147,"ctr":1.351,"pacing":0.0,"status":"Live","revBooked":0.0,"cpm":14.0,"revDelivered":0.0,"vendorCpm":0.0,"vendorCost":0.0,"actualRev":0.0,"screenshots":"","weeklyReport":"Next Monday","notes":"PMP Campaign can track on client side."},
-      {"period":"Dec 2026 (Current)","manager":"Ajay","platform":"GAM","sales":"Patrick Sharma","cs":"Jimmy Singh","io":"25210218","campaign":"SWZD | PMP | Window | Apr - Jun 2026 | Canada","lineItem":"SWZD | PMP | Window | Apr - Jun 2026 | Canada","startDate":"2026-01-11","endDate":"11/30/2026","thirdParty":"No","bookedImps":0,"bufferImps":0,"deliveredImps":262228,"clicks":918,"ctr":0.35,"pacing":0.0,"status":"Live","revBooked":0.0,"cpm":14.0,"revDelivered":0.0,"vendorCpm":0.0,"vendorCost":0.0,"actualRev":0.0,"screenshots":"","weeklyReport":"Next Monday","notes":"PMP Campaign can track on client side."},
-      {"period":"Nov 2026 (Completed)","manager":"Abhishek","platform":"DSP 1","sales":"Priya","cs":"Komal","io":"SW_2026_201410","campaign":"CloudScale Q4 Enterprise Launch (Nov '26)","lineItem":"Account Based Audience Extension CPM :: NA","startDate":"2026-11-01","endDate":"11/30/2026","thirdParty":"Yes","bookedImps":420000,"bufferImps":420100,"deliveredImps":421850,"clicks":980,"ctr":0.232,"pacing":100.44,"status":"Completed","revBooked":10500.0,"cpm":25.0,"revDelivered":10546.25,"vendorCpm":6.5,"vendorCost":2742.03,"actualRev":7757.97,"screenshots":"Done","weeklyReport":"Final Sent","notes":"Delivered 100.4% within buffer; final client report shared."},
-      {"period":"Nov 2026 (Completed)","manager":"Abhishek","platform":"GAM","sales":"Alex Morgan","cs":"Shweta","io":"SW_2026_201412","campaign":"CloudScale Q4 Enterprise Launch (Nov '26)","lineItem":"High Impact Billboard & ROS :: US","startDate":"2026-11-01","endDate":"11/30/2026","thirdParty":"Yes","bookedImps":180000,"bufferImps":180100,"deliveredImps":180000,"clicks":412,"ctr":0.229,"pacing":100.0,"status":"Completed","revBooked":7200.0,"cpm":40.0,"revDelivered":7200.0,"vendorCpm":0.0,"vendorCost":0.0,"actualRev":7200.0,"screenshots":"Done","weeklyReport":"Final Sent","notes":"100% exact delivery; 3P DCM discrepancy <1.2%."},
-      {"period":"Nov 2026 (Completed)","manager":"Abhishek","platform":"DSP 2","sales":"Rohan","cs":"John Deo","io":"SW_2026_201508","campaign":"FinTech Cyber Shield EMEA Nov Burst","lineItem":"Audience Extension CPM :: UK & DACH","startDate":"2026-11-03","endDate":"11/30/2026","thirdParty":"No","bookedImps":310000,"bufferImps":310100,"deliveredImps":312400,"clicks":1420,"ctr":0.455,"pacing":100.77,"status":"Completed","revBooked":6820.0,"cpm":22.0,"revDelivered":6872.8,"vendorCpm":4.2,"vendorCost":1312.08,"actualRev":5507.92,"screenshots":"Done","weeklyReport":"Final Sent","notes":"Strong CTR on DACH tech decision-makers; full pacing achieved."},
-      {"period":"Nov 2026 (Completed)","manager":"Ajay","platform":"DSP 3","sales":"Gurpreet","cs":"Pawan Singh","io":"SW_2026_201544","campaign":"DataVault AI Summit Retargeting (Nov '26)","lineItem":"Retargeting Display CPM :: WW","startDate":"2026-11-05","endDate":"11/28/2026","thirdParty":"No","bookedImps":250000,"bufferImps":250100,"deliveredImps":248950,"clicks":895,"ctr":0.359,"pacing":99.58,"status":"Completed","revBooked":4500.0,"cpm":18.0,"revDelivered":4481.1,"vendorCpm":3.8,"vendorCost":946.01,"actualRev":3553.99,"screenshots":"Done","weeklyReport":"Final Sent","notes":"Closed at 99.6% delivery before event date."},
-      {"period":"Nov 2026 (Completed)","manager":"Ajay","platform":"GAM","sales":"Patrick Sharma","cs":"Jimmy Singh","io":"SW_2026_201590","campaign":"Veloce Networks Annual Brand Sponsorship","lineItem":"Homepage Takeover & Native :: APAC","startDate":"2026-11-01","endDate":"11/30/2026","thirdParty":"No","bookedImps":150000,"bufferImps":150100,"deliveredImps":151200,"clicks":640,"ctr":0.423,"pacing":100.8,"status":"Completed","revBooked":5250.0,"cpm":35.0,"revDelivered":5292.0,"vendorCpm":0.0,"vendorCost":0.0,"actualRev":5250.0,"screenshots":"Done","weeklyReport":"Final Sent","notes":"Completed smoothly with 0.8% bonus buffer impressions."},
-      {"period":"Nov 2026 (Completed)","manager":"Abhishek","platform":"DSP 1","sales":"Priya","cs":"Komal","io":"SW_2026_201615","campaign":"ZeroTrust Security ABM Wave 1","lineItem":"Account Based Audience Extension :: US & CA","startDate":"2026-11-10","endDate":"11/30/2026","thirdParty":"No","bookedImps":220000,"bufferImps":220100,"deliveredImps":220510,"clicks":530,"ctr":0.24,"pacing":100.23,"status":"Completed","revBooked":5720.0,"cpm":26.0,"revDelivered":5733.26,"vendorCpm":6.5,"vendorCost":1433.32,"actualRev":4286.68,"screenshots":"Done","weeklyReport":"Final Sent","notes":"Mid-flight bid optimization boosted delivery to 100.2%."}
-    ];
-
-    let defaultDataset = [...FALLBACK_DATA];
+    let defaultDataset = [];
     let appData = [];
     let filteredData = [];
     let selectedPeriod = 'all';
 
-    function init() {
+    async function init() {
+      try {
+        const res = await fetch('pacing-data.json?v=' + Date.now());
+        if (res.ok) defaultDataset = await res.json();
+      } catch (e) { console.error(e); }
+
       const saved = localStorage.getItem('adops_pacing_custom_data');
       if (saved) {
         try {
@@ -290,17 +190,12 @@
             appData = parsed;
             document.getElementById('data-source-badge').textContent = `Custom Upload (${appData.length} Items)`;
             document.getElementById('reset-btn').classList.remove('hidden');
-          } else {
-            appData = [...defaultDataset];
-          }
-        } catch (e) {
-          appData = [...defaultDataset];
-        }
+          } else { appData = [...defaultDataset]; }
+        } catch (e) { appData = [...defaultDataset]; }
       } else {
         appData = [...defaultDataset];
         document.getElementById('data-source-badge').textContent = `Live + Archive (${appData.length} Items)`;
       }
-
       renderPeriodPills();
       populateFilters();
       applyFilters();
@@ -309,48 +204,28 @@
     function renderPeriodPills() {
       const periods = [...new Set(appData.map(d => d.period || 'Current').filter(Boolean))];
       const container = document.getElementById('period-pills');
-      const allBtnClass = selectedPeriod === 'all'
+      const cls = (active) => active
         ? 'bg-blue-600 text-white border-blue-600'
         : 'bg-gray-50 dark:bg-darkbg text-gray-700 dark:text-gray-300 border-gray-300 dark:border-darkborder hover:border-blue-500';
-
-      let html = `<button onclick="selectPeriod('all')" class="px-3 py-1 rounded-md border transition cursor-pointer ${allBtnClass}">All Cycles (${appData.length})</button>`;
+      let html = `<button onclick="selectPeriod('all')" class="px-3 py-1 rounded-md border transition cursor-pointer ${cls(selectedPeriod === 'all')}">All Cycles (${appData.length})</button>`;
       periods.forEach(p => {
         const count = appData.filter(d => (d.period || 'Current') === p).length;
-        const active = selectedPeriod === p
-          ? 'bg-blue-600 text-white border-blue-600'
-          : 'bg-gray-50 dark:bg-darkbg text-gray-700 dark:text-gray-300 border-gray-300 dark:border-darkborder hover:border-blue-500';
-        html += `<button onclick="selectPeriod('${escapeHtml(p)}')" class="px-3 py-1 rounded-md border transition cursor-pointer ${active}">${escapeHtml(p)} (${count})</button>`;
+        html += `<button onclick="selectPeriod('${escapeHtml(p)}')" class="px-3 py-1 rounded-md border transition cursor-pointer ${cls(selectedPeriod === p)}">${escapeHtml(p)} (${count})</button>`;
       });
       container.innerHTML = html;
     }
 
-    function selectPeriod(period) {
-      selectedPeriod = period;
-      renderPeriodPills();
-      populateFilters();
-      applyFilters();
-    }
+    function selectPeriod(p) { selectedPeriod = p; renderPeriodPills(); populateFilters(); applyFilters(); }
 
     function populateFilters() {
-      const baseRows = selectedPeriod === 'all'
-        ? appData
-        : appData.filter(d => (d.period || 'Current') === selectedPeriod);
+      const base = selectedPeriod === 'all' ? appData : appData.filter(d => (d.period || 'Current') === selectedPeriod);
+      const camps = [...new Set(base.map(d => d.campaign).filter(Boolean))].sort();
+      const mgrs = [...new Set(base.map(d => d.manager).filter(Boolean))].sort();
+      const plats = [...new Set(base.map(d => d.platform).filter(Boolean))].sort();
 
-      const campaigns = [...new Set(baseRows.map(d => d.campaign).filter(Boolean))].sort();
-      const managers = [...new Set(baseRows.map(d => d.manager).filter(Boolean))].sort();
-      const platforms = [...new Set(baseRows.map(d => d.platform).filter(Boolean))].sort();
-
-      document.getElementById('filter-campaign').innerHTML =
-        '<option value="all">All Campaigns (' + campaigns.length + ')</option>' +
-        campaigns.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-
-      document.getElementById('filter-manager').innerHTML =
-        '<option value="all">All Managers</option>' +
-        managers.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
-
-      document.getElementById('filter-platform').innerHTML =
-        '<option value="all">All Platforms</option>' +
-        platforms.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+      document.getElementById('filter-campaign').innerHTML = `<option value="all">All Campaigns (${camps.length})</option>` + camps.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      document.getElementById('filter-manager').innerHTML = `<option value="all">All Managers</option>` + mgrs.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+      document.getElementById('filter-platform').innerHTML = `<option value="all">All Platforms</option>` + plats.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
     }
 
     function applyFilters() {
@@ -360,375 +235,178 @@
       const plat = document.getElementById('filter-platform').value;
       const status = document.getElementById('filter-status').value;
 
-      filteredData = appData.filter(row => {
-        const matchPeriod = selectedPeriod === 'all' || (row.period || 'Current') === selectedPeriod;
-        const matchQuery = !q ||
-          row.campaign.toLowerCase().includes(q) ||
-          row.lineItem.toLowerCase().includes(q) ||
-          row.io.toLowerCase().includes(q) ||
-          row.sales.toLowerCase().includes(q) ||
-          row.cs.toLowerCase().includes(q);
-        const matchCamp = camp === 'all' || row.campaign === camp;
-        const matchMgr = mgr === 'all' || row.manager === mgr;
-        const matchPlat = plat === 'all' || row.platform === plat;
-        const matchStatus = status === 'all' ||
-          (status === 'underpacing' ? (row.status === 'Live' && row.bookedImps > 10 && row.pacing < 70) : row.status === status);
-        return matchPeriod && matchQuery && matchCamp && matchMgr && matchPlat && matchStatus;
+      filteredData = appData.filter(r => {
+        const mP = selectedPeriod === 'all' || (r.period || 'Current') === selectedPeriod;
+        const mQ = !q || [r.campaign, r.lineItem, r.io, r.sales, r.cs].some(v => String(v || '').toLowerCase().includes(q));
+        const mC = camp === 'all' || r.campaign === camp;
+        const mM = mgr === 'all' || r.manager === mgr;
+        const mPl = plat === 'all' || r.platform === plat;
+        const mS = status === 'all' || (status === 'underpacing' ? (r.status === 'Live' && r.bookedImps > 10 && r.pacing < 70) : r.status === status);
+        return mP && mQ && mC && mM && mPl && mS;
       });
 
-      renderKPIs(filteredData);
-      renderPlatformBreakdown(filteredData);
-      renderInsights(filteredData);
-      renderTable(filteredData);
+      const booked = filteredData.reduce((s, r) => s + (r.bookedImps || 0), 0);
+      const deliv = filteredData.reduce((s, r) => s + (r.deliveredImps || 0), 0);
+      const clicks = filteredData.reduce((s, r) => s + (r.clicks || 0), 0);
+      const revB = filteredData.reduce((s, r) => s + (r.revBooked || 0), 0);
+      const revD = filteredData.reduce((s, r) => s + (r.revDelivered || 0), 0);
+      const vCost = filteredData.reduce((s, r) => s + (r.vendorCost || 0), 0);
+      const actR = filteredData.reduce((s, r) => s + (r.actualRev || 0), 0);
+      const under = filteredData.filter(r => r.status === 'Live' && r.bookedImps > 10 && r.pacing < 70).length;
+
+      document.getElementById('kpi-booked-imps').textContent = booked.toLocaleString();
+      document.getElementById('kpi-campaigns-count').textContent = `${new Set(filteredData.map(r => r.campaign)).size} Campaigns`;
+      document.getElementById('kpi-delivered-imps').textContent = deliv.toLocaleString();
+      document.getElementById('kpi-ctr').textContent = `Avg CTR: ${deliv > 0 ? ((clicks / deliv) * 100).toFixed(2) : '0.00'}%`;
+      document.getElementById('kpi-pacing').textContent = `${booked > 0 ? ((deliv / booked) * 100).toFixed(1) : '0.0'}%`;
+      document.getElementById('kpi-alerts-count').textContent = `${under} Under-pacing (<70%)`;
+      document.getElementById('kpi-rev-booked').textContent = fmt(revB);
+      document.getElementById('kpi-rev-delivered').textContent = `Deliv: ${fmt(revD)}`;
+      document.getElementById('kpi-vendor-cost').textContent = fmt(vCost);
+      document.getElementById('kpi-actual-rev').textContent = fmt(actR);
+      document.getElementById('kpi-margin').textContent = `Est. Margin: ${revB > 0 ? (((revB - vCost) / revB) * 100).toFixed(1) : '0.0'}%`;
+
+      const pMap = {};
+      filteredData.forEach(r => { pMap[r.platform || 'Other'] = (pMap[r.platform || 'Other'] || 0) + (r.deliveredImps || 0); });
+      document.getElementById('platform-bars').innerHTML = Object.entries(pMap).sort((a, b) => b[1] - a[1]).map(([p, imps]) => {
+        const pct = deliv > 0 ? ((imps / deliv) * 100).toFixed(1) : 0;
+        return `<div class="space-y-1"><div class="flex justify-between font-mono text-xs"><span class="font-semibold">${escapeHtml(p)}</span><span class="text-gray-500">${imps.toLocaleString()} (${pct}%)</span></div><div class="w-full h-2 rounded-full bg-gray-100 dark:bg-gray-800"><div class="h-full bg-blue-600 dark:bg-accent rounded-full" style="width:${pct}%"></div></div></div>`;
+      }).join('') || '<p class="text-xs text-gray-500 font-mono">No delivery data.</p>';
+
+      const crit = filteredData.filter(r => r.status === 'Live' && r.bookedImps > 10 && r.pacing < 40);
+      const comp = filteredData.filter(r => r.status === 'Completed').length;
+      const notes = filteredData.filter(r => r.notes);
+      document.getElementById('insights-box').innerHTML = [
+        crit.length ? `<div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-300"><strong>⚠️ Priority Optimization (${crit.length}):</strong> ${escapeHtml(crit[0].campaign)} (${crit[0].pacing}% pacing) needs bid/audience tuning.</div>` : '',
+        `<div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300"><strong>✓ Archive & Delivery Audit:</strong> ${comp} line items completed at ~100% goal across selected cycle.</div>`,
+        notes.length ? `<div class="p-2.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-700 dark:text-blue-300"><strong>📝 Ops Log:</strong> "${escapeHtml(notes[0].notes)}" — <em>${escapeHtml(notes[0].campaign)}</em></div>` : ''
+      ].join('');
+
+      document.getElementById('table-count').textContent = `Showing ${filteredData.length} line items`;
+      document.getElementById('campaign-table-body').innerHTML = filteredData.map((r, i) => {
+        let badge = `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">${r.pacing.toFixed(1)}%</span>`;
+        if (r.bookedImps === 0 && r.deliveredImps > 0) badge = `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">PMP Deal</span>`;
+        else if (r.bookedImps <= 1 && r.revBooked === 0) badge = `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">Value Add</span>`;
+        else if (r.pacing >= 95) badge = `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">${r.pacing.toFixed(1)}%</span>`;
+        else if (r.pacing >= 60) badge = `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">${r.pacing.toFixed(1)}%</span>`;
+
+        return `<tr onclick="openDetailModal(${i})" class="hover:bg-gray-50 dark:hover:bg-darkbg/70 transition cursor-pointer">
+          <td class="py-3 px-4 max-w-xs"><div class="font-semibold text-gray-900 dark:text-white truncate">${escapeHtml(r.campaign)}</div><div class="text-[11px] text-gray-500 truncate mt-0.5">${escapeHtml(r.lineItem)}</div><div class="font-mono text-[10px] text-gray-400 mt-0.5">${escapeHtml(r.io)} • ${escapeHtml(r.period || 'Current')}</div></td>
+          <td class="py-3 px-3 whitespace-nowrap"><div class="font-medium">Mgr: ${escapeHtml(r.manager)}</div><div class="text-[11px] text-gray-500">Sales: ${escapeHtml(r.sales)} • CS: ${escapeHtml(r.cs)}</div></td>
+          <td class="py-3 px-3 font-mono whitespace-nowrap"><span class="px-2 py-0.5 rounded border border-gray-200 dark:border-darkborder bg-gray-50 dark:bg-darkbg">${escapeHtml(r.platform)}</span></td>
+          <td class="py-3 px-3 text-right font-mono">${r.bookedImps.toLocaleString()}</td>
+          <td class="py-3 px-3 text-right font-mono font-medium">${r.deliveredImps.toLocaleString()}</td>
+          <td class="py-3 px-3 text-right font-mono text-gray-500">${r.ctr.toFixed(2)}%</td>
+          <td class="py-3 px-3 whitespace-nowrap">${badge}</td>
+          <td class="py-3 px-3 text-right font-mono font-medium">${fmt(r.actualRev)}</td>
+          <td class="py-3 px-3 font-mono font-semibold whitespace-nowrap ${r.status === 'Completed' ? 'text-emerald-500' : 'text-blue-500'}">● ${escapeHtml(r.status)}</td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="9" class="py-8 text-center font-mono text-xs text-gray-500">No matching line items.</td></tr>';
     }
 
-    function renderKPIs(rows) {
-      const bookedImps = rows.reduce((s, r) => s + (r.bookedImps || 0), 0);
-      const delivImps = rows.reduce((s, r) => s + (r.deliveredImps || 0), 0);
-      const clicks = rows.reduce((s, r) => s + (r.clicks || 0), 0);
-      const revBooked = rows.reduce((s, r) => s + (r.revBooked || 0), 0);
-      const revDeliv = rows.reduce((s, r) => s + (r.revDelivered || 0), 0);
-      const vendorCost = rows.reduce((s, r) => s + (r.vendorCost || 0), 0);
-      const actualRev = rows.reduce((s, r) => s + (r.actualRev || 0), 0);
-      const uniqueCamps = new Set(rows.map(r => r.campaign)).size;
-      const underPacing = rows.filter(r => r.status === 'Live' && r.bookedImps > 10 && r.pacing < 70).length;
-
-      const ratio = bookedImps > 0 ? ((delivImps / bookedImps) * 100).toFixed(1) : '0.0';
-      const avgCtr = delivImps > 0 ? ((clicks / delivImps) * 100).toFixed(2) : '0.00';
-      const margin = revBooked > 0 ? (((revBooked - vendorCost) / revBooked) * 100).toFixed(1) : '0.0';
-
-      document.getElementById('kpi-booked-imps').textContent = bookedImps.toLocaleString();
-      document.getElementById('kpi-campaigns-count').textContent = `${uniqueCamps} Campaigns`;
-      document.getElementById('kpi-delivered-imps').textContent = delivImps.toLocaleString();
-      document.getElementById('kpi-ctr').textContent = `Avg CTR: ${avgCtr}%`;
-      document.getElementById('kpi-pacing').textContent = `${ratio}%`;
-      document.getElementById('kpi-alerts-count').textContent = `${underPacing} Under-pacing (<70%)`;
-      document.getElementById('kpi-rev-booked').textContent = formatCurrency(revBooked);
-      document.getElementById('kpi-rev-delivered').textContent = `Deliv: ${formatCurrency(revDeliv)}`;
-      document.getElementById('kpi-vendor-cost').textContent = formatCurrency(vendorCost);
-      document.getElementById('kpi-actual-rev').textContent = formatCurrency(actualRev);
-      document.getElementById('kpi-margin').textContent = `Est. Margin: ${margin}%`;
-    }
-
-    function renderPlatformBreakdown(rows) {
-      const container = document.getElementById('platform-bars');
-      const map = {};
-      let total = 0;
-      rows.forEach(r => {
-        const p = r.platform || 'Other';
-        map[p] = (map[p] || 0) + (r.deliveredImps || 0);
-        total += (r.deliveredImps || 0);
-      });
-
-      const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
-      if (!entries.length) {
-        container.innerHTML = '<p class="text-xs text-gray-500 font-mono">No delivery data for current filter.</p>';
-        return;
-      }
-
-      container.innerHTML = entries.map(([plat, imps]) => {
-        const pct = total > 0 ? ((imps / total) * 100).toFixed(1) : 0;
-        return `
-          <div class="space-y-1">
-            <div class="flex justify-between font-mono text-xs">
-              <span class="font-semibold text-gray-800 dark:text-gray-200">${escapeHtml(plat)}</span>
-              <span class="text-gray-500">${imps.toLocaleString()} (${pct}%)</span>
-            </div>
-            <div class="w-full h-2 rounded-full bg-gray-100 dark:bg-gray-800 overflow-hidden">
-              <div class="h-full bg-blue-600 dark:bg-accent rounded-full" style="width: ${pct}%"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderInsights(rows) {
-      const box = document.getElementById('insights-box');
-      const criticalUnder = rows.filter(r => r.status === 'Live' && r.bookedImps > 10 && r.pacing < 40);
-      const completedCount = rows.filter(r => r.status === 'Completed').length;
-      const pmpCount = rows.filter(r => r.bookedImps === 0 && r.deliveredImps > 0).length;
-      const withNotes = rows.filter(r => r.notes && r.notes.length > 0);
-
-      let items = [];
-      if (criticalUnder.length > 0) {
-        items.push(`<div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-300">
-          <strong>⚠️ Priority Optimization (${criticalUnder.length}):</strong> ${escapeHtml(criticalUnder[0].campaign)} (${criticalUnder[0].pacing}% pacing) requires bid/audience expansion.
-        </div>`);
-      }
-      items.push(`<div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300">
-        <strong>✓ Delivery & Archive Audit:</strong> ${completedCount} line items completed at ~100% goal; ${pmpCount} PMP deal lines active.
-      </div>`);
-      if (withNotes.length > 0) {
-        items.push(`<div class="p-2.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-700 dark:text-blue-300">
-          <strong>📝 Ops Log:</strong> "${escapeHtml(withNotes[0].notes)}" — <em>${escapeHtml(withNotes[0].campaign)}</em>
-        </div>`);
-      }
-      box.innerHTML = items.join('');
-    }
-
-    function renderTable(rows) {
-      const tbody = document.getElementById('campaign-table-body');
-      document.getElementById('table-count').textContent = `Showing ${rows.length} line items`;
-
-      if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="9" class="py-8 text-center font-mono text-xs text-gray-500">No matching line items found.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = rows.map((row, idx) => {
-        const isValueAdd = row.bookedImps <= 1 && row.revBooked === 0;
-        const isPmp = row.bookedImps === 0 && row.deliveredImps > 0;
-        let pacingBadge = '';
-
-        if (isPmp) {
-          pacingBadge = `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">PMP Deal</span>`;
-        } else if (isValueAdd) {
-          pacingBadge = `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">Value Add</span>`;
-        } else if (row.pacing >= 95) {
-          pacingBadge = `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">${row.pacing.toFixed(1)}%</span>`;
-        } else if (row.pacing >= 60) {
-          pacingBadge = `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">${row.pacing.toFixed(1)}%</span>`;
-        } else {
-          pacingBadge = `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">${row.pacing.toFixed(1)}%</span>`;
-        }
-
-        const statusClass = row.status === 'Completed'
-          ? 'text-emerald-600 dark:text-emerald-400'
-          : 'text-blue-600 dark:text-accent';
-
-        return `
-          <tr onclick="openDetailModal(${idx})" class="hover:bg-gray-50 dark:hover:bg-darkbg/70 transition cursor-pointer">
-            <td class="py-3 px-4 max-w-xs">
-              <div class="flex items-center gap-1.5">
-                <span class="font-semibold text-gray-900 dark:text-white truncate" title="${escapeHtml(row.campaign)}">${escapeHtml(row.campaign)}</span>
-              </div>
-              <div class="text-[11px] text-gray-500 dark:text-gray-400 truncate mt-0.5" title="${escapeHtml(row.lineItem)}">${escapeHtml(row.lineItem)}</div>
-              <div class="font-mono text-[10px] text-gray-400 mt-0.5">${escapeHtml(row.io)} • ${escapeHtml(row.period || 'Current')}</div>
-            </td>
-            <td class="py-3 px-3 whitespace-nowrap">
-              <div class="font-medium text-gray-800 dark:text-gray-200">Mgr: ${escapeHtml(row.manager)}</div>
-              <div class="text-[11px] text-gray-500">Sales: ${escapeHtml(row.sales)}</div>
-              <div class="text-[11px] text-gray-500">CS: ${escapeHtml(row.cs)}</div>
-            </td>
-            <td class="py-3 px-3 font-mono whitespace-nowrap">
-              <span class="px-2 py-0.5 rounded border border-gray-200 dark:border-darkborder bg-gray-50 dark:bg-darkbg">${escapeHtml(row.platform)}</span>
-            </td>
-            <td class="py-3 px-3 text-right font-mono">${row.bookedImps.toLocaleString()}</td>
-            <td class="py-3 px-3 text-right font-mono font-medium">${row.deliveredImps.toLocaleString()}</td>
-            <td class="py-3 px-3 text-right font-mono text-gray-500">${row.ctr.toFixed(2)}%</td>
-            <td class="py-3 px-3 whitespace-nowrap">${pacingBadge}</td>
-            <td class="py-3 px-3 text-right font-mono font-medium">${formatCurrency(row.actualRev)}</td>
-            <td class="py-3 px-3 font-mono font-semibold whitespace-nowrap ${statusClass}">● ${escapeHtml(row.status)}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function openDetailModal(filteredIdx) {
-      const row = filteredData[filteredIdx];
-      if (!row) return;
-
-      document.getElementById('modal-io').textContent = `${row.io} • ${row.platform} • ${row.period || 'Current'}`;
-      document.getElementById('modal-campaign').textContent = row.campaign;
-      document.getElementById('modal-line-item').textContent = row.lineItem;
-
+    function openDetailModal(i) {
+      const r = filteredData[i]; if (!r) return;
+      document.getElementById('modal-io').textContent = `${r.io} • ${r.platform} • ${r.period || 'Current'}`;
+      document.getElementById('modal-campaign').textContent = r.campaign;
+      document.getElementById('modal-line-item').textContent = r.lineItem;
       document.getElementById('modal-content').innerHTML = `
         <div class="grid grid-cols-3 gap-3 p-3.5 rounded-xl bg-gray-50 dark:bg-darkbg border border-gray-200 dark:border-darkborder">
-          <div>
-            <p class="font-mono text-[10px] text-gray-500">CAMPAIGN MANAGER</p>
-            <p class="font-semibold text-gray-900 dark:text-white mt-0.5">${escapeHtml(row.manager)}</p>
-          </div>
-          <div>
-            <p class="font-mono text-[10px] text-gray-500">SALES OWNER</p>
-            <p class="font-semibold text-gray-900 dark:text-white mt-0.5">${escapeHtml(row.sales)}</p>
-          </div>
-          <div>
-            <p class="font-mono text-[10px] text-gray-500">CLIENT SUCCESS (CS)</p>
-            <p class="font-semibold text-gray-900 dark:text-white mt-0.5">${escapeHtml(row.cs)}</p>
-          </div>
+          <div><p class="font-mono text-[10px] text-gray-500">CAMPAIGN MANAGER</p><p class="font-semibold mt-0.5">${escapeHtml(r.manager)}</p></div>
+          <div><p class="font-mono text-[10px] text-gray-500">SALES OWNER</p><p class="font-semibold mt-0.5">${escapeHtml(r.sales)}</p></div>
+          <div><p class="font-mono text-[10px] text-gray-500">CLIENT SUCCESS</p><p class="font-semibold mt-0.5">${escapeHtml(r.cs)}</p></div>
         </div>
-
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs">
-          <div class="p-3 rounded-lg border border-gray-200 dark:border-darkborder">
-            <span class="text-gray-500 text-[10px] block">BOOKED IMPS</span>
-            <span class="font-bold text-base">${row.bookedImps.toLocaleString()}</span>
-          </div>
-          <div class="p-3 rounded-lg border border-gray-200 dark:border-darkborder">
-            <span class="text-gray-500 text-[10px] block">DELIVERED IMPS</span>
-            <span class="font-bold text-base">${row.deliveredImps.toLocaleString()}</span>
-          </div>
-          <div class="p-3 rounded-lg border border-gray-200 dark:border-darkborder">
-            <span class="text-gray-500 text-[10px] block">CLICKS / CTR</span>
-            <span class="font-bold text-base">${row.clicks.toLocaleString()} (${row.ctr.toFixed(2)}%)</span>
-          </div>
-          <div class="p-3 rounded-lg border border-gray-200 dark:border-darkborder">
-            <span class="text-gray-500 text-[10px] block">PACING</span>
-            <span class="font-bold text-base text-blue-600 dark:text-accent">${row.pacing.toFixed(2)}%</span>
-          </div>
+          <div class="p-3 rounded-lg border border-gray-200 dark:border-darkborder"><span class="text-gray-500 text-[10px] block">BOOKED</span><span class="font-bold text-base">${r.bookedImps.toLocaleString()}</span></div>
+          <div class="p-3 rounded-lg border border-gray-200 dark:border-darkborder"><span class="text-gray-500 text-[10px] block">DELIVERED</span><span class="font-bold text-base">${r.deliveredImps.toLocaleString()}</span></div>
+          <div class="p-3 rounded-lg border border-gray-200 dark:border-darkborder"><span class="text-gray-500 text-[10px] block">CLICKS / CTR</span><span class="font-bold text-base">${r.clicks.toLocaleString()} (${r.ctr.toFixed(2)}%)</span></div>
+          <div class="p-3 rounded-lg border border-gray-200 dark:border-darkborder"><span class="text-gray-500 text-[10px] block">PACING</span><span class="font-bold text-base text-blue-500">${r.pacing.toFixed(2)}%</span></div>
         </div>
-
         <div class="grid grid-cols-3 gap-3 font-mono text-xs">
-          <div class="p-3 rounded-lg border border-gray-200 dark:border-darkborder">
-            <span class="text-gray-500 text-[10px] block">BOOKED REV (CPM $${row.cpm})</span>
-            <span class="font-semibold">${formatCurrency(row.revBooked)}</span>
-          </div>
-          <div class="p-3 rounded-lg border border-gray-200 dark:border-darkborder">
-            <span class="text-gray-500 text-[10px] block">DSP COST (CPM $${row.vendorCpm})</span>
-            <span class="font-semibold">${formatCurrency(row.vendorCost)}</span>
-          </div>
-          <div class="p-3 rounded-lg border border-gray-200 dark:border-darkborder">
-            <span class="text-gray-500 text-[10px] block">ACTUAL NET REV</span>
-            <span class="font-semibold text-emerald-600 dark:text-emerald-400">${formatCurrency(row.actualRev)}</span>
-          </div>
+          <div class="p-3 rounded-lg border border-gray-200 dark:border-darkborder"><span class="text-gray-500 text-[10px] block">BOOKED REV ($${r.cpm} CPM)</span><span class="font-semibold">${fmt(r.revBooked)}</span></div>
+          <div class="p-3 rounded-lg border border-gray-200 dark:border-darkborder"><span class="text-gray-500 text-[10px] block">DSP COST ($${r.vendorCpm} CPM)</span><span class="font-semibold">${fmt(r.vendorCost)}</span></div>
+          <div class="p-3 rounded-lg border border-gray-200 dark:border-darkborder"><span class="text-gray-500 text-[10px] block">ACTUAL NET REV</span><span class="font-semibold text-emerald-500">${fmt(r.actualRev)}</span></div>
         </div>
-
-        <div class="space-y-2 text-xs">
-          <div class="flex flex-wrap gap-4 font-mono text-gray-500">
-            <span>Flight: ${escapeHtml(row.startDate)} → ${escapeHtml(row.endDate)}</span>
-            <span>3P Tracking: ${escapeHtml(row.thirdParty)}</span>
-            <span>Screenshots: ${escapeHtml(row.screenshots || 'Pending')}</span>
-            <span>Report: ${escapeHtml(row.weeklyReport || 'Standard')}</span>
-          </div>
-          <div class="p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/20">
-            <p class="font-mono text-[11px] font-semibold text-blue-600 dark:text-accent">Notes / Optimization Suggestions</p>
-            <p class="text-gray-700 dark:text-gray-300 mt-1">${escapeHtml(row.notes || 'No specific optimization flags logged for this line item.')}</p>
-          </div>
-        </div>
-      `;
-
+        <div class="p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs">
+          <p class="font-mono text-[11px] font-semibold text-blue-500">Notes / Optimization Suggestions</p>
+          <p class="mt-1">${escapeHtml(r.notes || 'No specific optimization flags logged.')}</p>
+        </div>`;
       document.getElementById('detail-modal').classList.remove('hidden');
     }
 
-    function closeDetailModal() {
-      document.getElementById('detail-modal').classList.add('hidden');
-    }
+    function closeDetailModal() { document.getElementById('detail-modal').classList.add('hidden'); }
+    function openSyncModal() { document.getElementById('sync-modal').classList.remove('hidden'); }
+    function closeSyncModal() { document.getElementById('sync-modal').classList.add('hidden'); }
 
     function handleFileUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
+      const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(evt) {
-        const workbook = XLSX.read(evt.target.result, { type: 'binary' });
-        let combined = [];
-        workbook.SheetNames.forEach(sheetName => {
-          const sheet = workbook.Sheets[sheetName];
-          const json = XLSX.utils.sheet_to_json(sheet);
-          json.forEach(r => { r.__sheetPeriod = sheetName; });
-          combined = combined.concat(json);
+      reader.onload = (evt) => {
+        const wb = XLSX.read(evt.target.result, { type: 'binary' });
+        let all = [];
+        wb.SheetNames.forEach(s => {
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[s]);
+          rows.forEach(r => r.__sheetPeriod = s);
+          all = all.concat(rows);
         });
-        parseAndLoadRows(combined, file.name);
+        parseAndLoadRows(all, file.name);
       };
       reader.readAsBinaryString(file);
     }
 
     function parseAndLoadRows(rawRows, label) {
-      const mapped = rawRows
-        .filter(r => r['Campaign Manager'] && r['Campaign Name'])
-        .map(r => {
-          const num = (v) => parseFloat(String(v || 0).replace(/[$,%]/g, '').replace(/,/g, '')) || 0;
-          let ctrVal = num(r['CTR%']);
-          if (ctrVal > 0 && ctrVal < 1) ctrVal = ctrVal * 100;
-          let pacVal = num(r['Pacing%']);
-          if (pacVal > 0 && pacVal <= 5) pacVal = pacVal * 100;
-
-          return {
-            period: String(r['Period'] || r['Month'] || r.__sheetPeriod || 'Uploaded Sheet').trim(),
-            manager: String(r['Campaign Manager'] || '').trim(),
-            platform: String(r['Platform'] || '').trim(),
-            sales: String(r['Opportunity Owner (Sales Person)'] || r['Sales'] || '').trim(),
-            cs: String(r['CS'] || '').trim(),
-            io: String(r['IO'] || '').trim(),
-            campaign: String(r['Campaign Name'] || '').trim(),
-            lineItem: String(r['Line Item'] || '').trim(),
-            startDate: String(r['Start Date'] || '').trim(),
-            endDate: String(r['End Date'] || '').trim(),
-            thirdParty: String(r['Third Party'] || 'No').trim(),
-            bookedImps: Math.round(num(r['Booked Imps'])),
-            bufferImps: Math.round(num(r['Impressions with Buffer'])),
-            deliveredImps: Math.round(num(r['Delivered Impressions'])),
-            clicks: Math.round(num(r['Clicks'])),
-            ctr: Number(ctrVal.toFixed(3)),
-            pacing: Number(pacVal.toFixed(2)),
-            status: String(r['Live / Completed'] || 'Live').trim(),
-            revBooked: num(r['Revenue Booked']),
-            cpm: num(r['CPM']),
-            revDelivered: num(r['Revenue Delivered']),
-            vendorCpm: num(r['Vendor (DSP) CPM'] || r['Vendor CPM']),
-            vendorCost: num(r['Vendor (DSP) Cost'] || r['Vendor Cost']),
-            actualRev: num(r['Actual Revenue']),
-            screenshots: String(r['Screenshots'] || '').trim(),
-            weeklyReport: String(r['Weekly Report'] || '').trim(),
-            notes: String(r['Notes / Optimizations Suggestions'] || '').trim()
-          };
-        });
-
-      if (mapped.length > 0) {
-        appData = mapped;
-        selectedPeriod = 'all';
+      const mapped = rawRows.filter(r => r['Campaign Manager'] && r['Campaign Name']).map(r => {
+        const num = (v) => parseFloat(String(v || 0).replace(/[$,%]/g, '').replace(/,/g, '')) || 0;
+        let ctr = num(r['CTR%']); if (ctr > 0 && ctr < 1) ctr *= 100;
+        let pac = num(r['Pacing%']); if (pac > 0 && pac <= 5) pac *= 100;
+        return {
+          period: String(r['Period'] || r['Month'] || r.__sheetPeriod || 'Uploaded').trim(),
+          manager: String(r['Campaign Manager'] || '').trim(), platform: String(r['Platform'] || '').trim(),
+          sales: String(r['Opportunity Owner (Sales Person)'] || r['Sales'] || '').trim(), cs: String(r['CS'] || '').trim(),
+          io: String(r['IO'] || '').trim(), campaign: String(r['Campaign Name'] || '').trim(), lineItem: String(r['Line Item'] || '').trim(),
+          startDate: String(r['Start Date'] || '').trim(), endDate: String(r['End Date'] || '').trim(),
+          bookedImps: Math.round(num(r['Booked Imps'])), deliveredImps: Math.round(num(r['Delivered Impressions'])),
+          clicks: Math.round(num(r['Clicks'])), ctr: Number(ctr.toFixed(3)), pacing: Number(pac.toFixed(2)),
+          status: String(r['Live / Completed'] || 'Live').trim(), revBooked: num(r['Revenue Booked']), cpm: num(r['CPM']),
+          revDelivered: num(r['Revenue Delivered']), vendorCpm: num(r['Vendor (DSP) CPM'] || r['Vendor CPM']),
+          vendorCost: num(r['Vendor (DSP) Cost'] || r['Vendor Cost']), actualRev: num(r['Actual Revenue']),
+          notes: String(r['Notes / Optimizations Suggestions'] || '').trim()
+        };
+      });
+      if (mapped.length) {
+        appData = mapped; selectedPeriod = 'all';
         localStorage.setItem('adops_pacing_custom_data', JSON.stringify(appData));
         document.getElementById('data-source-badge').textContent = `${label} (${appData.length} Items)`;
         document.getElementById('reset-btn').classList.remove('hidden');
-        renderPeriodPills();
-        populateFilters();
-        applyFilters();
-      } else {
-        alert('Could not find valid campaign rows. Ensure column headers match your Pacing Sheet.');
+        renderPeriodPills(); populateFilters(); applyFilters();
       }
-    }
-
-    function openSyncModal() {
-      document.getElementById('sync-modal').classList.remove('hidden');
-    }
-    function closeSyncModal() {
-      document.getElementById('sync-modal').classList.add('hidden');
     }
 
     async function syncGoogleSheet() {
-      const url = document.getElementById('gsheet-url').value.trim();
-      if (!url) return;
+      const url = document.getElementById('gsheet-url').value.trim(); if (!url) return;
       try {
-        const res = await fetch(url);
-        const csvText = await res.text();
-        const workbook = XLSX.read(csvText, { type: 'string' });
-        const sheet = workbook.Sheets[workbook.SheetNames[0]];
-        const json = XLSX.utils.sheet_to_json(sheet);
-        parseAndLoadRows(json, 'Google Sheet Live');
+        const text = await (await fetch(url)).text();
+        const wb = XLSX.read(text, { type: 'string' });
+        parseAndLoadRows(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]), 'Google Sheet Live');
         closeSyncModal();
-      } catch (e) {
-        alert('Failed to fetch Google Sheet CSV. Ensure it is Published to Web as CSV.');
-      }
+      } catch (e) { alert('Failed to fetch CSV.'); }
     }
 
     function resetToDefault() {
       localStorage.removeItem('adops_pacing_custom_data');
-      appData = [...defaultDataset];
-      selectedPeriod = 'all';
+      appData = [...defaultDataset]; selectedPeriod = 'all';
       document.getElementById('data-source-badge').textContent = `Live + Archive (${appData.length} Items)`;
       document.getElementById('reset-btn').classList.add('hidden');
-      renderPeriodPills();
-      populateFilters();
-      applyFilters();
+      renderPeriodPills(); populateFilters(); applyFilters();
     }
 
     function toggleTheme() {
       const html = document.documentElement;
-      const icon = document.getElementById('theme-icon');
-      if (html.classList.contains('dark')) {
-        html.classList.remove('dark');
-        icon.textContent = '🌙';
-      } else {
-        html.classList.add('dark');
-        icon.textContent = '☀️';
-      }
+      html.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = html.classList.contains('dark') ? '☀️' : '🌙';
     }
 
-    function formatCurrency(val) {
-      return '$' + Number(val || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[m]));
-    }
+    function fmt(v) { return '$' + Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[m])); }
 
     init();
   </script>
